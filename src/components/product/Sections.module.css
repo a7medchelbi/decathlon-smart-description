@@ -252,3 +252,33 @@ details[open] > .detailSummary::after {
   flex-direction: column;
   gap: var(--space-2);
 }
+
+/* ---------- Reviews ---------- */
+.reviews {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.reviews p {
+  margin: 0;
+}
+
+.reviewScore {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: var(--font-size-lg);
+}
+
+.reviewScore strong {
+  font-size: var(--font-size-2xl);
+}
+
+.reviewNote {
+  flex-basis: 100%;
+  max-width: 70ch;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

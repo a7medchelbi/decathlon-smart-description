@@ -7,14 +7,19 @@ interface SourceBadgeProps {
   source: Source;
   /** What the value is, for screen readers: "Source du prix". */
   subject: string;
+  /** Replaces the panel heading and lines, e.g. to list the facts a sentence cites. */
+  heading?: string;
+  lines?: readonly string[];
 }
 
 /** Compact provenance indicator: a small button revealing where a value comes from. */
-export function SourceBadge({ source, subject }: SourceBadgeProps) {
+export function SourceBadge({ source, subject, heading, lines }: SourceBadgeProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const rootRef = useRef<HTMLSpanElement>(null);
-  const { label, details } = describeSource(source);
+  const described = describeSource(source);
+  const label = heading ?? described.label;
+  const details = lines ?? described.details;
   const kindClass = source.kind === 'computed' ? styles.computed : styles.dataset;
 
   useEffect(() => {
@@ -47,8 +52,8 @@ export function SourceBadge({ source, subject }: SourceBadgeProps) {
       </button>
       <span id={panelId} className={styles.panel} hidden={!open}>
         <strong className={styles.label}>{label}</strong>
-        {details.map((line) => (
-          <span key={line} className={styles.detail}>
+        {details.map((line, index) => (
+          <span key={`${index}-${line}`} className={styles.detail}>
             {line}
           </span>
         ))}

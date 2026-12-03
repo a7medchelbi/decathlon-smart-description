@@ -45,3 +45,21 @@
   --heading-tracking: 0.02em;
   --heading-weight: 800;
 }
+
+/* ---------- Reinforced contrast (DisplayToolbar) ---------- */
+:root[data-contrast='high'] {
+  --color-text: #000000;
+  --color-text-muted: #1b1b1f;
+  --color-border: #1b1b1f;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+}
+
+:root[data-experience='bike'][data-contrast='high'] {
+  --color-text: #ffffff;
+  --color-text-muted: #f1f0ec;
+  --color-border: #c9cdd4;
+  --color-bg: #000000;
+  --color-surface: #0b0c0e;
+  --color-surface-soft: #16181d;
+}

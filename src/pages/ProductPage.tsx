@@ -3,6 +3,8 @@ import { AccessoryAdvisor } from '../components/bike/AccessoryAdvisor.tsx';
 import { BikeSizeAdvisor } from '../components/bike/BikeSizeAdvisor.tsx';
 import { FitGeometryTable } from '../components/bike/FitGeometryTable.tsx';
 import { RepairPassport } from '../components/bike/RepairPassport.tsx';
+import { LevelDescription } from '../components/personal/LevelDescription.tsx';
+import { suggestedLevel } from '../components/personal/levels.ts';
 import { ProductHero } from '../components/product/ProductHero.tsx';
 import {
   CareSection,
@@ -12,25 +14,43 @@ import {
   SpecList,
   SportsList,
 } from '../components/product/ProductSections.tsx';
+import { Reviews } from '../components/product/Reviews.tsx';
 import { Section } from '../components/product/Section.tsx';
 import {
   DurabilityPanel,
   PackCalculator,
   SockSizeAdvisor,
 } from '../components/textile/SockTools.tsx';
+import { setPreferences, usePreferences } from '../hooks/usePreferences.ts';
+import type { Level } from '../services/ai/validate.ts';
 import type { Product } from '../types/product.ts';
 import { EXPERIENCES, type SectionId } from './experiences.ts';
+import { SimpleReading } from './SimpleReading.tsx';
 
 interface SectionContext {
   product: Product;
   selectedSize: string | null;
   selectSize: (size: string) => void;
+  level: Level;
+  suggested: Level;
 }
 
 /** Returns the section content, or null when the product has nothing for it. */
-function renderSection(id: SectionId, { product, selectedSize, selectSize }: SectionContext) {
+function renderSection(id: SectionId, context: SectionContext) {
+  const { product, selectedSize, selectSize } = context;
   const sizeProps = { selectedSize, onSelectSize: selectSize };
   switch (id) {
+    case 'personalized':
+      return (
+        <LevelDescription
+          product={product}
+          level={context.level}
+          suggested={context.suggested}
+          onLevelChange={(level) => setPreferences({ level })}
+        />
+      );
+    case 'reviews':
+      return <Reviews product={product} />;
     case 'highlights':
       return product.benefits.length > 0 ? <Highlights product={product} /> : null;
     case 'sports':
@@ -68,7 +88,15 @@ function renderSection(id: SectionId, { product, selectedSize, selectSize }: Sec
 export function ProductPage({ product }: { product: Product }) {
   const experience = EXPERIENCES[product.kind];
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
-  const context: SectionContext = { product, selectedSize, selectSize: setSelectedSize };
+  const preferences = usePreferences();
+  const suggested = suggestedLevel(product);
+  const context: SectionContext = {
+    product,
+    selectedSize,
+    selectSize: setSelectedSize,
+    level: preferences.level ?? suggested,
+    suggested,
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -78,6 +106,8 @@ export function ProductPage({ product }: { product: Product }) {
       delete root.dataset.experience;
     };
   }, [product]);
+
+  if (preferences.simpleReading) return <SimpleReading product={product} />;
 
   return (
     <article className="product-page" data-kind={product.kind}>

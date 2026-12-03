@@ -1,3 +1,4 @@
+import { DisplayToolbar } from './components/layout/DisplayToolbar.tsx';
 import { SiteHeader } from './components/layout/SiteHeader.tsx';
 import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx';
 import { useProductParam } from './hooks/useProductParam.ts';
@@ -12,6 +13,7 @@ function App() {
         Aller au contenu
       </a>
       <SiteHeader current={param.status === 'valid' ? param.id : null} onNavigate={navigate} />
+      <DisplayToolbar />
       <main id="contenu" tabIndex={-1}>
         {param.status === 'valid' ? (
           <ErrorBoundary key={param.id}>

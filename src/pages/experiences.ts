@@ -2,6 +2,8 @@ import type { ProductKind } from '../types/product.ts';
 
 /** Sections a product page can show; order and labels depend on the experience. */
 export type SectionId =
+  | 'personalized'
+  | 'reviews'
   | 'highlights'
   | 'sizeGuide'
   | 'pack'
@@ -34,6 +36,7 @@ export const EXPERIENCES: Readonly<Record<ProductKind, Experience>> = {
   textile: {
     eyebrow: 'Essentiel du quotidien',
     sections: [
+      { id: 'personalized', title: 'En clair, pour vous' },
       { id: 'highlights', title: 'Les points forts' },
       { id: 'sizeGuide', title: 'Trouver ma taille', intro: 'Votre pointure suffit.' },
       { id: 'pack', title: 'Combien de paires ?', intro: 'Vendues par lot : calculez simplement.' },
@@ -44,12 +47,18 @@ export const EXPERIENCES: Readonly<Record<ProductKind, Experience>> = {
         intro: 'Les sports pour lesquels ce produit est référencé.',
       },
       { id: 'specs', title: 'En bref' },
+      { id: 'reviews', title: 'Avis clients' },
       { id: 'details', title: 'Le détail qui compte' },
     ],
   },
   bike: {
     eyebrow: 'Matériel technique',
     sections: [
+      {
+        id: 'personalized',
+        title: 'Description selon votre niveau',
+        intro: 'Du langage simple à la fiche d’expert : même données, discours adapté.',
+      },
       { id: 'highlights', title: 'Performances clés' },
       {
         id: 'sizeGuide',
@@ -76,6 +85,7 @@ export const EXPERIENCES: Readonly<Record<ProductKind, Experience>> = {
         title: 'Conception et composants',
         intro: 'Le détail de chaque élément, tel que décrit par la fiche officielle.',
       },
+      { id: 'reviews', title: 'Avis' },
       { id: 'sports', title: 'Pratiques' },
     ],
   },

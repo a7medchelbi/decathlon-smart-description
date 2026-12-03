@@ -142,3 +142,68 @@ main button {
   font-weight: var(--font-weight-bold);
   cursor: pointer;
 }
+
+/* ---------- Display preferences (DisplayToolbar) ---------- */
+:root[data-font-scale='grand'] {
+  font-size: 112.5%;
+}
+
+:root[data-font-scale='tres-grand'] {
+  font-size: 125%;
+}
+
+/* ---------- Simplified reading ---------- */
+.simple-reading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 46rem;
+  padding-block: var(--space-8) var(--space-12);
+  font-size: var(--font-size-lg);
+  line-height: 1.7;
+}
+
+.simple-reading h1 {
+  font-size: var(--font-size-2xl);
+  line-height: 1.2;
+}
+
+.simple-reading h2 {
+  margin-top: var(--space-6);
+  font-size: var(--font-size-xl);
+}
+
+.simple-reading__mode {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--font-size-sm);
+}
+
+.simple-reading__facts {
+  display: grid;
+  gap: var(--space-1) var(--space-6);
+  margin: 0;
+}
+
+.simple-reading__facts dt {
+  font-weight: var(--font-weight-bold);
+  margin-top: var(--space-3);
+}
+
+.simple-reading__facts dd {
+  margin: 0;
+}
+
+.simple-reading__facts ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.simple-reading > button {
+  align-self: flex-start;
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-6);
+}
