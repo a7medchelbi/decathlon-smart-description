@@ -1,0 +1,7 @@
+# Normalise line endings to LF in the repo and working copy (matches Prettier),
+# even when a contributor has core.autocrlf=true on Windows.
+* text=auto eol=lf
+
+# Official dataset: keep the exact upstream bytes on every OS so the
+# SHA-256 checksums recorded in src/data/raw/SOURCE.md stay verifiable.
+src/data/raw/*.json -text
