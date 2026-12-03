@@ -6,6 +6,8 @@ import { normalizeProduct } from './normalize/index.ts';
 
 interface CatalogEntry {
   readonly file: DatasetFile;
+  /** Navigation label for the product switcher (not a product specification). */
+  readonly navLabel: string;
   /** Lazy import: each dataset is its own chunk, loaded only when needed. */
   readonly load: () => Promise<unknown>;
 }
@@ -13,10 +15,12 @@ interface CatalogEntry {
 export const CATALOG: Readonly<Record<ProductId, CatalogEntry>> = {
   chaussettes: {
     file: 'chaussettes.json',
+    navLabel: 'Chaussettes',
     load: () => import('../data/raw/chaussettes.json').then((module) => module.default),
   },
   velo: {
     file: 'velo.json',
+    navLabel: 'Vélo gravel',
     load: () => import('../data/raw/velo.json').then((module) => module.default),
   },
 };

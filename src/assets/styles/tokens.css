@@ -18,6 +18,8 @@
   --color-warning: #8a4b00; /* 6.80 / 6.18 */
   --color-danger: #b0172b; /* 6.99 / 6.35 */
   --color-focus: #3643ba;
+  --color-surface-soft: #e7e9fb;
+  --color-promo: #b0172b;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -31,6 +33,9 @@
   --line-height-body: 1.6;
   --font-weight-regular: 400;
   --font-weight-bold: 700;
+  --heading-transform: none;
+  --heading-tracking: -0.01em;
+  --heading-weight: 800;
 
   /* Spacing (4px base at default text size) */
   --space-1: 0.25rem;
@@ -44,6 +49,8 @@
   /* Shape & layout */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
   --content-max-width: 72rem;
   --reading-max-width: 65ch;
 

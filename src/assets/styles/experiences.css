@@ -1,0 +1,47 @@
+/*
+ * Experience themes. ProductPage sets data-experience on <html>; components
+ * only use semantic tokens, so each product gets its own visual identity.
+ * Contrast ratios (WCAG 2) are computed: text / bg, then text / surface.
+ */
+
+/* Everyday textile: warm, airy, rounded, friendly. */
+:root[data-experience='textile'] {
+  color-scheme: light;
+  --color-bg: #faf7f0;
+  --color-surface: #ffffff;
+  --color-surface-soft: #e7e9fb;
+  --color-text: #1b1b1f; /* 16.05 */
+  --color-text-muted: #55565c; /* 6.83 / 7.31 */
+  --color-border: #e4dfd3;
+  --color-accent: #3643ba; /* 7.35 ; 6.54 on surface-soft */
+  --color-accent-contrast: #ffffff;
+  --color-success: #1d6b3a; /* 6.10 */
+  --color-promo: #b0172b;
+  --radius-card: 1.25rem;
+  --radius-control: 999px;
+  --heading-transform: none;
+  --heading-tracking: -0.01em;
+  --heading-weight: 800;
+}
+
+/* Technical bike: dark, dense, precise, high-energy accent. */
+:root[data-experience='bike'] {
+  color-scheme: dark;
+  --color-bg: #111317;
+  --color-surface: #1b1e24;
+  --color-surface-soft: #242832;
+  --color-text: #f1f0ec; /* 16.31 / 14.64 */
+  --color-text-muted: #a3a8b1; /* 7.79 / 6.99 */
+  --color-border: #2f343e;
+  --color-accent: #c9f04a; /* 14.21 / 12.76 */
+  --color-accent-contrast: #111317; /* 14.21 on accent */
+  --color-success: #6fd391; /* 9.07 on surface */
+  --color-danger: #ff9b9b; /* 8.28 on surface */
+  --color-promo: #ff8f7a; /* 8.38 / 7.52 */
+  --color-focus: #c9f04a;
+  --radius-card: 0.25rem;
+  --radius-control: 0.25rem;
+  --heading-transform: uppercase;
+  --heading-tracking: 0.02em;
+  --heading-weight: 800;
+}

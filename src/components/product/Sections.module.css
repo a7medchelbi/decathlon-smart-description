@@ -1,0 +1,254 @@
+.section {
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionTitle {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+}
+
+.intro {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  max-width: var(--reading-max-width);
+}
+
+.sectionBody {
+  margin-top: var(--space-6);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Highlights ---------- */
+.highlights {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: highlight;
+}
+
+@media (min-width: 48rem) {
+  .highlights {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+}
+
+.highlight {
+  counter-increment: highlight;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-soft);
+}
+
+.highlight::before {
+  content: counter(highlight, decimal-leading-zero);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.highlightTitle {
+  font-size: var(--font-size-lg);
+}
+
+.highlightText {
+  margin: 0;
+}
+
+/* Bike: technical rows with an accent rule instead of soft tiles. */
+:global(:root[data-experience='bike']) .highlight {
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-accent);
+}
+
+:global(:root[data-experience='bike']) .highlight::before {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.1em;
+}
+
+:global(:root[data-experience='bike']) .highlightTitle {
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+:global(:root[data-experience='bike']) .highlightText {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Specs ---------- */
+.specs {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 48rem) {
+  .specs {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-8);
+  }
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 1.2fr;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.specRow dt {
+  color: var(--color-text-muted);
+}
+
+.specRow dd {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+:global(:root[data-experience='bike']) .specRow dd {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Details (functionalities) ---------- */
+.details {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 56rem) {
+  .details {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.detail,
+.transparency {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.detailSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.detailSummary::-webkit-details-marker {
+  display: none;
+}
+
+.detailSummary::after {
+  content: '+';
+  flex: none;
+  font-size: var(--font-size-lg);
+  color: var(--color-accent);
+  transition: transform var(--duration-fast) var(--easing-standard);
+}
+
+details[open] > .detailSummary::after {
+  transform: rotate(45deg);
+}
+
+.detailBody {
+  margin: 0;
+  padding: 0 var(--space-6) var(--space-6);
+  white-space: pre-line;
+  max-width: var(--reading-max-width);
+}
+
+/* ---------- Care ---------- */
+.care {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .care {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+}
+
+.careBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.careTitle {
+  font-size: var(--font-size-md);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.careText {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.careList {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* ---------- Transparency ---------- */
+.transparencyBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+.transparencyBody p {
+  margin: 0;
+}
+
+.noticeList {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

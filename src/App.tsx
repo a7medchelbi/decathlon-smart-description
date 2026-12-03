@@ -1,23 +1,34 @@
-/**
- * Phase 0 shell. Product data and experiences arrive in later phases:
- * this component must never contain hardcoded product information.
- */
+import { SiteHeader } from './components/layout/SiteHeader.tsx';
+import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx';
+import { useProductParam } from './hooks/useProductParam.ts';
+import { InvalidProduct, ProductView } from './pages/ProductView.tsx';
+
 function App() {
+  const { param, navigate } = useProductParam();
+
   return (
     <>
       <a className="skip-link" href="#contenu">
         Aller au contenu
       </a>
-      <header className="site-header">
-        <p className="site-header__brand">Description produit caméléon</p>
-      </header>
+      <SiteHeader current={param.status === 'valid' ? param.id : null} onNavigate={navigate} />
       <main id="contenu" tabIndex={-1}>
-        <h1>Une fiche produit qui s'adapte</h1>
-        <p>
-          Chaque produit mérite sa propre expérience : la mise en page, le contenu et les
-          fonctionnalités s'adaptent au produit, à votre niveau et à vos besoins d'accessibilité.
-        </p>
+        {param.status === 'valid' ? (
+          <ErrorBoundary key={param.id}>
+            <ProductView id={param.id} />
+          </ErrorBoundary>
+        ) : (
+          <InvalidProduct value={param.value} />
+        )}
       </main>
+      <footer className="site-footer">
+        <div className="container">
+          <p>
+            Prototype réalisé pour le défi Decathlon Digital de la Nuit de l’Info 2026, à partir du
+            jeu de données officiel du défi.
+          </p>
+        </div>
+      </footer>
     </>
   );
 }
