@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useRef, type ReactNode } from 'react';
 import { formatNumber } from '../../services/format.ts';
 import { imageUrl } from '../../services/media.ts';
 import { isAvailable, type Info, type Source } from '../../types/fact.ts';
@@ -30,6 +30,22 @@ interface FitGeometryTableProps {
 /** Size-by-size fit and geometry table; the selected size column is highlighted. */
 export function FitGeometryTable({ product, selectedSize }: FitGeometryTableProps) {
   const sizes = product.sizeSpecs.map((s) => s.size);
+  const captionId = useId();
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  // On narrow screens, bring the selected size's column into view.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const header = wrap?.querySelector<HTMLElement>(`thead th.${styles.selectedCol}`);
+    const sticky = wrap?.querySelector<HTMLElement>('thead th');
+    if (!wrap || !header || !sticky) return;
+    const box = wrap.getBoundingClientRect();
+    const cell = header.getBoundingClientRect();
+    const visibleLeft = box.left + sticky.getBoundingClientRect().width;
+    if (cell.left < visibleLeft || cell.right > box.right) {
+      wrap.scrollLeft += cell.left - visibleLeft - 8;
+    }
+  }, [selectedSize]);
   const bySize = (pick: (size: string) => Info<number> | Info<Range> | undefined): Row['cells'] =>
     Object.fromEntries(sizes.map((size) => [size, pick(size) as Info<number | Range> | undefined]));
   const spec = (size: string) => product.sizeSpecs.find((s) => s.size === size);
@@ -105,11 +121,22 @@ export function FitGeometryTable({ product, selectedSize }: FitGeometryTableProp
 
   return (
     <div className={styles.form}>
-      <div className={styles.tableWrap}>
+      <p className={styles.hint}>
+        « — » : non publié dans les données officielles (aucune extrapolation). Sur petit écran,
+        faites défiler le tableau horizontalement.
+      </p>
+      {/* Scrollable region must be reachable with the keyboard (WCAG 2.1.1). */}
+      <div
+        className={styles.tableWrap}
+        ref={wrapRef}
+        role="region"
+        aria-labelledby={captionId}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region
+        tabIndex={0}
+      >
         <table className={styles.table}>
-          <caption>
-            Valeurs par taille. « — » : non publié dans les données officielles (aucune
-            extrapolation).
+          <caption id={captionId} className="visually-hidden">
+            Ajustement et géométrie par taille
           </caption>
           <thead>
             <tr>

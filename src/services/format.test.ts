@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { capitalize, formatDateTime, formatNumber, formatPrice, plural } from './format.ts';
+import {
+  capitalize,
+  formatDateTime,
+  formatNumber,
+  formatOfferEnd,
+  formatPrice,
+  plural,
+} from './format.ts';
 import { imageUrl } from './media.ts';
 import { describeSource } from './provenance.ts';
 
@@ -39,5 +46,15 @@ describe('describeSource', () => {
     });
     expect(computed.label).toBe('Valeur calculée');
     expect(computed.details).toContain('À partir de : chaussettes.json › models[0].skus[0].price');
+  });
+});
+
+describe('formatOfferEnd', () => {
+  it('turns a midnight end into the last included day', () => {
+    expect(formatOfferEnd('2026-12-05T23:00:00Z')).toBe('5 décembre 2026 inclus');
+  });
+
+  it('keeps the time otherwise', () => {
+    expect(clean(formatOfferEnd('2026-12-05T17:30:00Z'))).toBe('5 décembre 2026 à 18:30');
   });
 });

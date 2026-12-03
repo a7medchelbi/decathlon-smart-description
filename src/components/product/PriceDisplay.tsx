@@ -1,4 +1,9 @@
-import { formatDateTime, formatNumber, formatPrice } from '../../services/format.ts';
+import {
+  formatDateTime,
+  formatNumber,
+  formatOfferEnd,
+  formatPrice,
+} from '../../services/format.ts';
 import { resolvePrice } from '../../services/rules/offers.ts';
 import { isAvailable } from '../../types/fact.ts';
 import type { SizeOffer } from '../../types/product.ts';
@@ -50,7 +55,7 @@ export function PriceDisplay({ offer, now }: PriceDisplayProps) {
         )}
       </p>
       {status.kind === 'promo' && status.endsAt && (
-        <p className={styles.promoEnd}>Offre valable jusqu’au {formatDateTime(status.endsAt)}</p>
+        <p className={styles.promoEnd}>Offre valable jusqu’au {formatOfferEnd(status.endsAt)}</p>
       )}
       {isAvailable(offer.pricePerItem) && isAvailable(offer.itemQuantity) && (
         <p className={styles.muted}>

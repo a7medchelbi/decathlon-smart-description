@@ -87,7 +87,7 @@ function buildPricePerItem(ctx: NormalizeContext, sku: RawSku, path: string): In
   if (sku.itemQuantity !== undefined && sku.itemQuantity > 1) {
     return computedFact(
       Math.round((sku.price / sku.itemQuantity) * 100) / 100,
-      'price / itemQuantity',
+      'prix du lot ÷ nombre d’articles par lot (price / itemQuantity)',
       [ctx.src(`${path}.price`), ctx.src(`${path}.itemQuantity`)],
     );
   }

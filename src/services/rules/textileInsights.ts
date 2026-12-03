@@ -30,10 +30,14 @@ export function quotePacks(offer: SizeOffer, lots: number): PackQuote | undefine
   const perLot = offer.itemQuantity.value;
   return {
     lots,
-    items: computedFact(lots * perLot, `${lots} × itemQuantity`, datasetSource(offer.itemQuantity)),
+    items: computedFact(
+      lots * perLot,
+      `${lots} lot${lots > 1 ? 's' : ''} × paires par lot (itemQuantity)`,
+      datasetSource(offer.itemQuantity),
+    ),
     total: computedFact(
       Math.round(lots * offer.price.value * 100) / 100,
-      `${lots} × price`,
+      `${lots} lot${lots > 1 ? 's' : ''} × prix du lot (price)`,
       datasetSource(offer.price),
     ),
   };

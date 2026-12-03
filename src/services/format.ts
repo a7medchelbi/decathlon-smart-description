@@ -26,6 +26,27 @@ export function formatDateTime(iso: string): string {
   }).format(new Date(iso));
 }
 
+/**
+ * End of an offer, phrased without ambiguity: an end at 00:00 (Paris) means the
+ * offer covers the whole previous day, e.g. "5 décembre 2026 inclus".
+ */
+export function formatOfferEnd(iso: string): string {
+  const date = new Date(iso);
+  const parts = new Intl.DateTimeFormat('fr-FR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: TIME_ZONE,
+  }).formatToParts(date);
+  const hour = parts.find((p) => p.type === 'hour')?.value;
+  const minute = parts.find((p) => p.type === 'minute')?.value;
+  if (hour === '00' && minute === '00') {
+    const lastDay = new Date(date.getTime() - 60_000);
+    return `${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: TIME_ZONE }).format(lastDay)} inclus`;
+  }
+  return formatDateTime(iso);
+}
+
 /** Capitalises the first letter (dataset labels are often lowercase). */
 export function capitalize(text: string): string {
   return text.charAt(0).toLocaleUpperCase('fr-FR') + text.slice(1);
