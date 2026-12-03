@@ -1,16 +1,29 @@
 import type { ProductKind } from '../types/product.ts';
 
 /** Sections a product page can show; order and labels depend on the experience. */
-export type SectionId = 'highlights' | 'sports' | 'specs' | 'details' | 'care';
+export type SectionId =
+  | 'highlights'
+  | 'sizeGuide'
+  | 'pack'
+  | 'durability'
+  | 'geometry'
+  | 'accessories'
+  | 'repair'
+  | 'sports'
+  | 'specs'
+  | 'details'
+  | 'care';
+
+export interface ExperienceSection {
+  readonly id: SectionId;
+  readonly title: string;
+  readonly intro?: string;
+}
 
 export interface Experience {
   /** Short label of the experience, shown above the title. */
   readonly eyebrow: string;
-  readonly sections: readonly {
-    readonly id: SectionId;
-    readonly title: string;
-    readonly intro?: string;
-  }[];
+  readonly sections: readonly ExperienceSection[];
 }
 
 /**
@@ -22,13 +35,15 @@ export const EXPERIENCES: Readonly<Record<ProductKind, Experience>> = {
     eyebrow: 'Essentiel du quotidien',
     sections: [
       { id: 'highlights', title: 'Les points forts' },
+      { id: 'sizeGuide', title: 'Trouver ma taille', intro: 'Votre pointure suffit.' },
+      { id: 'pack', title: 'Combien de paires ?', intro: 'Vendues par lot : calculez simplement.' },
+      { id: 'durability', title: 'Durabilité et entretien' },
       {
         id: 'sports',
         title: 'Pensées pour',
         intro: 'Les sports pour lesquels ce produit est référencé.',
       },
       { id: 'specs', title: 'En bref' },
-      { id: 'care', title: 'Entretien et durabilité' },
       { id: 'details', title: 'Le détail qui compte' },
     ],
   },
@@ -36,13 +51,31 @@ export const EXPERIENCES: Readonly<Record<ProductKind, Experience>> = {
     eyebrow: 'Matériel technique',
     sections: [
       { id: 'highlights', title: 'Performances clés' },
+      {
+        id: 'sizeGuide',
+        title: 'Trouver ma taille',
+        intro:
+          'Conseil fondé sur le guide texte et le schéma officiel des tailles, sans extrapolation.',
+      },
+      {
+        id: 'geometry',
+        title: 'Géométrie et ajustement',
+        intro:
+          'Toutes les cotes par taille ; la colonne de la taille choisie est mise en évidence.',
+      },
+      {
+        id: 'accessories',
+        title: 'Équiper mon vélo',
+        intro:
+          'Recommandations contextuelles, uniquement à partir de ce que dit la fiche officielle.',
+      },
+      { id: 'repair', title: 'Atelier, réparabilité et seconde vie' },
       { id: 'specs', title: 'Fiche technique' },
       {
         id: 'details',
         title: 'Conception et composants',
         intro: 'Le détail de chaque élément, tel que décrit par la fiche officielle.',
       },
-      { id: 'care', title: 'Entretien, garantie et tests' },
       { id: 'sports', title: 'Pratiques' },
     ],
   },

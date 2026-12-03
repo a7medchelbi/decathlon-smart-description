@@ -19,6 +19,7 @@ import {
   findProductReferences,
   findSentence,
 } from '../parsers/text.ts';
+import { buildCharts, heightRangeConflict } from './bikeCharts.ts';
 import { buildBase, optionalText, type NormalizeContext } from './common.ts';
 
 interface Section {
@@ -234,6 +235,10 @@ export function normalizeBike(ctx: NormalizeContext, raw: RawProduct): BikeProdu
   const weightConflict = buildWeightConflict(ctx, raw, sizeSpecs);
   if (weightConflict) conflicts.push(weightConflict);
 
+  const charts = buildCharts(ctx, raw);
+  const heightConflict = heightRangeConflict(sizeSpecs, charts.fitChart);
+  if (heightConflict) conflicts.push(heightConflict);
+
   const sizeGuide = findSection(raw, /CHOISIR LA TAILLE/i);
   const advice = sizeGuide ? findSentence(sizeGuide.text, /entre 2 tailles/i) : undefined;
 
@@ -262,6 +267,7 @@ export function normalizeBike(ctx: NormalizeContext, raw: RawProduct): BikeProdu
     ),
     accessoryReferences: buildAccessoryReferences(ctx, raw),
     manualUrl: optionalText(ctx, raw.notice, 'notice', 'Notice non fournie.'),
+    ...charts,
     conflicts: [...base.conflicts, ...conflicts],
   };
 }

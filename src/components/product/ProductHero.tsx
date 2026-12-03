@@ -13,29 +13,28 @@ import styles from './Hero.module.css';
 interface ProductHeroProps {
   product: Product;
   eyebrow: string;
+  /** Size label chosen by the user (buy box or size advisor). */
+  selectedSize: string | null;
+  onSizeChange: (size: string) => void;
 }
 
 function defaultOffer(variant: ColorVariant): SizeOffer | undefined {
   return variant.sizes.find(isPurchasable) ?? variant.sizes[0];
 }
 
-export function ProductHero({ product, eyebrow }: ProductHeroProps) {
+export function ProductHero({ product, eyebrow, selectedSize, onSizeChange }: ProductHeroProps) {
   const variants = selectableVariants(product);
   const [variant, setVariant] = useState<ColorVariant | undefined>(variants[0]);
-  const [offer, setOffer] = useState<SizeOffer | undefined>(
-    variants[0] ? defaultOffer(variants[0]) : undefined,
-  );
   const [now] = useState(() => new Date());
 
-  const changeVariant = (next: ColorVariant) => {
-    setVariant(next);
-    // Keep the same size when the new colour has it in stock.
-    const sameSize = next.sizes.find((s) => s.size.value === offer?.size.value && isPurchasable(s));
-    setOffer(sameSize ?? defaultOffer(next));
-  };
+  // The chosen size is kept across colours when it is purchasable in the new colour.
+  const offer = variant
+    ? (variant.sizes.find((s) => s.size.value === selectedSize && isPurchasable(s)) ??
+      defaultOffer(variant))
+    : undefined;
 
   return (
-    <section className={styles.hero} aria-labelledby="titre-produit">
+    <section className={styles.hero} aria-labelledby="titre-produit" id="achat">
       <div className={`container ${styles.heroGrid}`}>
         {variant && <Gallery key={variant.modelId} variant={variant} />}
 
@@ -71,8 +70,8 @@ export function ProductHero({ product, eyebrow }: ProductHeroProps) {
                 variants={variants}
                 variant={variant}
                 offer={offer}
-                onVariantChange={changeVariant}
-                onOfferChange={setOffer}
+                onVariantChange={setVariant}
+                onOfferChange={(next: SizeOffer) => onSizeChange(next.size.value)}
               />
               <Availability offer={offer} snapshotDate={product.snapshotDate} />
             </div>

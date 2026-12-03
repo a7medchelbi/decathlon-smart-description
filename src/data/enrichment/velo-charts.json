@@ -1,0 +1,100 @@
+{
+  "provenance": {
+    "description": "Manual transcription of two official Decathlon chart images that are part of the official dataset (velo.json). Every value was read on the 2000x2000 px original and checked one by one.",
+    "transcribedOn": "2026-12-03",
+    "fitImagePath": "models[0].medias.images.product[4].url",
+    "geometryImagePath": "models[0].medias.images.product[5].url"
+  },
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "fit": {
+    "riderHeightCm": {
+      "XS": [155, 166],
+      "S": [166, 173],
+      "M": [173, 181],
+      "L": [181, 186],
+      "XL": [186, 196]
+    },
+    "inseamCm": {
+      "XS": [75.7, 80.2],
+      "S": [80.3, 83.6],
+      "M": [83.7, 87],
+      "L": [87.1, 91.5],
+      "XL": [91.6, 97.2]
+    },
+    "saddleHeightMm": {
+      "XS": [531, 712],
+      "S": [562, 742],
+      "M": [581, 802],
+      "L": [602, 822],
+      "XL": [612, 832]
+    }
+  },
+  "geometry": [
+    {
+      "code": "S",
+      "label": "Stack",
+      "unit": "mm",
+      "values": { "XS": 535, "S": 549, "M": 572, "L": 600, "XL": 629 }
+    },
+    {
+      "code": "R",
+      "label": "Reach",
+      "unit": "mm",
+      "values": { "XS": 372, "S": 378, "M": 391, "L": 397, "XL": 404 }
+    },
+    {
+      "code": "ST",
+      "label": "Longueur du tube de selle",
+      "unit": "mm",
+      "values": { "XS": 450, "S": 480, "M": 500, "L": 520, "XL": 530 }
+    },
+    {
+      "code": "HT",
+      "label": "Longueur du tube de direction",
+      "unit": "mm",
+      "values": { "XS": 115, "S": 130, "M": 155, "L": 185, "XL": 215 }
+    },
+    {
+      "code": "TT",
+      "label": "Longueur du tube horizontal",
+      "unit": "mm",
+      "values": { "XS": 530, "S": 540, "M": 560, "L": 575, "XL": 590 }
+    },
+    {
+      "code": "HTA",
+      "label": "Angle de direction",
+      "unit": "°",
+      "values": { "XS": 70, "S": 70, "M": 70, "L": 70, "XL": 70 }
+    },
+    {
+      "code": "STA",
+      "label": "Angle du tube de selle",
+      "unit": "°",
+      "values": { "XS": 73.5, "S": 73.5, "M": 73.5, "L": 73.5, "XL": 73.5 }
+    },
+    {
+      "code": "CS",
+      "label": "Longueur des bases",
+      "unit": "mm",
+      "values": { "XS": 435, "S": 435, "M": 435, "L": 435, "XL": 435 }
+    },
+    {
+      "code": "FL",
+      "label": "Longueur de fourche",
+      "unit": "mm",
+      "values": { "XS": 396, "S": 396, "M": 396, "L": 396, "XL": 396 }
+    },
+    {
+      "code": "FR",
+      "label": "Déport de fourche",
+      "unit": "mm",
+      "values": { "XS": 45, "S": 45, "M": 45, "L": 45, "XL": 45 }
+    },
+    {
+      "code": "E",
+      "label": "Empattement",
+      "unit": "mm",
+      "values": { "XS": 1020, "S": 1031, "M": 1052, "L": 1069, "XL": 1086 }
+    }
+  ]
+}

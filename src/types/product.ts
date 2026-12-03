@@ -133,6 +133,27 @@ export interface BikeSizeSpec {
   readonly weightKg: Info<number>;
 }
 
+export interface Range {
+  readonly min: number;
+  readonly max: number;
+}
+
+/** One geometry measurement per size, transcribed from the official geometry chart. */
+export interface GeometryRow {
+  readonly code: string;
+  readonly label: string;
+  readonly unit: string;
+  readonly values: Readonly<Record<string, Fact<number>>>;
+}
+
+/** Fit chart row (official image): rider height, inseam and saddle height range. */
+export interface FitChartRow {
+  readonly size: string;
+  readonly riderHeightCm: Fact<Range>;
+  readonly inseamCm: Fact<Range>;
+  readonly saddleHeightMm: Fact<Range>;
+}
+
 export interface AccessoryReference {
   /** Decathlon product reference quoted in the dataset text. */
   readonly reference: Fact<string>;
@@ -151,6 +172,10 @@ export interface BikeProduct extends ProductBase {
   readonly tyreWidthMm: Info<{ readonly min: number; readonly max: number }>;
   readonly accessoryReferences: readonly AccessoryReference[];
   readonly manualUrl: Info<string>;
+  /** Transcribed from the official chart images; empty when the images are missing. */
+  readonly geometry: readonly GeometryRow[];
+  readonly fitChart: readonly FitChartRow[];
+  readonly chartImages: { readonly fit: Info<string>; readonly geometry: Info<string> };
 }
 
 export type Product = TextileProduct | BikeProduct;
