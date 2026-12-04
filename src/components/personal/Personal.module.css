@@ -1,0 +1,136 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.coreRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.coreText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.coreCaption {
+  margin: 0;
+  font: var(--font-weight-bold) 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.coreLevel {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.levels {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-2);
+  font-weight: var(--font-weight-bold);
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.segment {
+  position: relative;
+  display: inline-flex;
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segment > span {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-control);
+  background: rgb(255 255 255 / 0.04);
+  font-weight: var(--font-weight-bold);
+}
+
+.segment > input:checked + span {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.segment > input:focus-visible + span {
+  outline: 3px solid var(--color-focus, var(--color-accent));
+  outline-offset: 2px;
+}
+
+.suggested {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-sm);
+}
+
+.sentences {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding-left: var(--space-5, 1.25rem);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  max-width: 70ch;
+}
+
+.origin,
+.status {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  max-width: 70ch;
+}
+
+.status {
+  color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+main .action {
+  padding: var(--space-3) var(--space-6);
+}
+
+main .actionGhost {
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+main .actionGhost:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

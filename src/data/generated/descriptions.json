@@ -1,0 +1,168 @@
+{
+  "provenance": {
+    "author": "Claude (Anthropic), via Claude Code",
+    "method": "Rewritten from the fact sheet only (src/services/ai/factSheet.ts); every sentence cites fact ids and must pass validateDescription.",
+    "generatedOn": "2026-12-03"
+  },
+  "products": {
+    "chaussettes": {
+      "debutant": {
+        "sentences": [
+          {
+            "text": "Des chaussettes de tennis hautes, vendues par lot de 3 paires, pensées pour débuter en toute confiance.",
+            "facts": ["catchline", "attr.type-de-tige", "attr.conditionnement"]
+          },
+          {
+            "text": "Le talon et la pointe sont renforcés pour mieux résister au frottement.",
+            "facts": ["benefit.0"]
+          },
+          {
+            "text": "Des bouclettes sur les zones de frottement et le confort du coton limitent les irritations.",
+            "facts": ["benefit.1"]
+          },
+          {
+            "text": "Un seul conseil d’entretien à retenir : lavez-les avant la première utilisation, avec un programme délicat.",
+            "facts": ["care.1", "care.0"]
+          }
+        ]
+      },
+      "intermediaire": {
+        "sentences": [
+          {
+            "text": "Chaussette fine à hauteur mi-mollet, en majorité coton (79 %), avec de l’élasthanne pour un bon maintien du pied.",
+            "facts": [
+              "attr.epaisseur-de-la-chaussette",
+              "attr.hauteur-de-la-chaussette",
+              "composition",
+              "benefit.2"
+            ]
+          },
+          {
+            "text": "Renforts au talon et à la pointe, bouclettes anti-irritation sur les zones de frottement.",
+            "facts": ["attr.zones-renforcees", "benefit.1"]
+          },
+          {
+            "text": "Prévue pour une intensité faible : tennis et sports de raquette comme le padel, le squash ou le badminton.",
+            "facts": ["attr.intensite", "sports"]
+          },
+          {
+            "text": "Note moyenne de 4,76 sur 5, sur 6927 avis.",
+            "facts": ["rating.average", "rating.count"]
+          }
+        ]
+      },
+      "expert": {
+        "sentences": [
+          {
+            "text": "Composition : 79 % coton, 18 % polyester, 2 % polyamide, 1 % élasthanne.",
+            "facts": ["composition"]
+          },
+          {
+            "text": "Tige haute, hauteur mi-mollet, épaisseur fine, options bouclette ; renforts talons et pointes.",
+            "facts": [
+              "attr.type-de-tige",
+              "attr.hauteur-de-la-chaussette",
+              "attr.epaisseur-de-la-chaussette",
+              "attr.options",
+              "attr.zones-renforcees"
+            ]
+          },
+          {
+            "text": "Positionnement : intensité faible, conçue pour le joueur de tennis débutant.",
+            "facts": ["attr.intensite", "designedFor"]
+          },
+          {
+            "text": "Impact climat déclaré : 1,45 kg CO₂e au total ; l’unité de référence (lot ou paire) n’est pas précisée.",
+            "facts": ["climate.total"]
+          }
+        ]
+      }
+    },
+    "velo": {
+      "debutant": {
+        "sentences": [
+          {
+            "text": "Un vélo gravel au cadre aluminium, sans assistance électrique, conçu pour le confort et le plaisir lors de sorties régulières.",
+            "facts": ["attr.matiere-du-cadre-de-velo", "attr.assistance-electrique", "designedFor"]
+          },
+          {
+            "text": "Il a 12 vitesses avec un seul plateau à l’avant.",
+            "facts": ["benefit.0"]
+          },
+          {
+            "text": "Les freins à disque hydrauliques, à l’avant comme à l’arrière, sont mis en avant pour leur puissance de freinage.",
+            "facts": ["benefit.1"]
+          },
+          {
+            "text": "Ses pneus font 45 mm de large et sont prêts pour le tubeless (« tubeless ready »).",
+            "facts": ["benefit.2"]
+          },
+          {
+            "text": "Entre deux tailles ? La fiche conseille de prendre la plus petite, pour une position plus confortable et plus maniable.",
+            "facts": ["betweenSizes"]
+          },
+          {
+            "text": "Avant chaque sortie, vérifiez la pression des pneus : entre 2,5 et 3,5 bar.",
+            "facts": ["tyrePressure"]
+          }
+        ]
+      },
+      "intermediaire": {
+        "sentences": [
+          {
+            "text": "Cadre aluminium et fourche carbone : environ 10,88 kg en taille M.",
+            "facts": ["benefit.3", "weight.M"]
+          },
+          {
+            "text": "Transmission SRAM Apex 12 vitesses en mono plateau 40 dents, avec une cassette 11/44.",
+            "facts": ["benefit.0"]
+          },
+          {
+            "text": "Freins à disque hydrauliques SRAM Apex, disques de 160 mm à l’avant et à l’arrière.",
+            "facts": ["benefit.1"]
+          },
+          {
+            "text": "Pneus Hutchinson Touareg 700x45C tubeless ready ; le vélo accepte des pneus de 35 à 50 mm.",
+            "facts": ["benefit.2", "tyreWidth"]
+          },
+          {
+            "text": "Charge maximale de 110 kg, cycliste et chargement compris.",
+            "facts": ["benefit.4"]
+          },
+          {
+            "text": "Garantie à vie sur le cadre, 5 ans sur la fourche carbone, 2 ans sur la peinture et les composants.",
+            "facts": ["warranty"]
+          }
+        ]
+      },
+      "expert": {
+        "sentences": [
+          {
+            "text": "Groupe SRAM Apex 1x12 : plateau 40T, cassette 11/44.",
+            "facts": ["name", "benefit.0"]
+          },
+          {
+            "text": "Freins SRAM Apex D1 hydrauliques, disques de 160 mm avant et arrière.",
+            "facts": ["benefit.1"]
+          },
+          {
+            "text": "Poids annoncé : 10,88 kg en M, mais l’attribut poids indique 10,5 kg : écart signalé dans la transparence des données.",
+            "facts": ["benefit.3", "attr.poids-en-kg"]
+          },
+          {
+            "text": "Pneus 700x45C, passage de 35 à 50 mm, pression de 2,5 à 3,5 bar.",
+            "facts": ["benefit.2", "tyreWidth", "tyrePressure"]
+          },
+          {
+            "text": "Charge maximale : 110 kg ; cotes de géométrie complètes par taille dans le tableau dédié.",
+            "facts": ["maxLoad"]
+          },
+          {
+            "text": "Garantie à vie sur le cadre, 5 ans sur la fourche carbone, 2 ans sur la peinture et les composants.",
+            "facts": ["warranty"]
+          }
+        ]
+      }
+    }
+  }
+}

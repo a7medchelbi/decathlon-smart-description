@@ -1,0 +1,104 @@
+.core {
+  --size: 7.5rem;
+  position: relative;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  perspective: 500px;
+  transform-style: preserve-3d;
+}
+
+.nucleus {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff 0 8%, transparent 30%),
+    radial-gradient(circle, rgb(var(--glow-1)) 0, rgb(var(--glow-2)) 70%, transparent 72%);
+  box-shadow:
+    0 0 24px rgb(var(--glow-1) / 0.8),
+    0 0 60px rgb(var(--glow-2) / 0.45);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.orbit {
+  position: absolute;
+  inset: calc(8% + var(--n) * 7%);
+  border-radius: 50%;
+  border: 1.5px solid rgb(var(--glow-1) / 0.35);
+  border-top-color: rgb(var(--glow-1));
+  border-left-color: rgb(var(--glow-2) / 0.8);
+  transform: rotateX(calc(62deg + var(--n) * 12deg)) rotateY(calc(var(--n) * 38deg))
+    rotateZ(var(--turn));
+  animation: orbit calc(7s + var(--n) * 3s) linear infinite;
+}
+
+.wave {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--glow-1) / 0.7);
+  opacity: 0;
+}
+
+.core[data-state='thinking'] .orbit {
+  animation-duration: 1.4s;
+}
+
+.core[data-state='thinking'] .nucleus {
+  animation: breathe 0.8s ease-in-out infinite;
+}
+
+.core[data-state='speaking'] .wave {
+  animation: wave 1.3s ease-out infinite;
+}
+
+@property --turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes orbit {
+  to {
+    --turn: 360deg;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    scale: 1.12;
+  }
+}
+
+@keyframes wave {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+
+:global(:root[data-effects='off']) .core *,
+:global(:root[data-contrast='high']) .core * {
+  animation: none !important;
+}
+
+:global(:root[data-contrast='high']) .core {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core * {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 40rem) {
+  .core {
+    --size: 4.5rem;
+  }
+}

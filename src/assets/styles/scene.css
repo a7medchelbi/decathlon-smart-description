@@ -1,0 +1,308 @@
+/*
+ * The 3D lab environment (components/scene). Driven by CSS variables set by
+ * useSceneMotion: --mx/--my (pointer, -1…1) and --scroll-px. When effects are
+ * off or reduced motion is requested, the composition stays but nothing moves.
+ */
+
+:root {
+  --mx: 0;
+  --my: 0;
+  --scroll: 0;
+  --scroll-px: 0;
+}
+
+body {
+  background: var(--color-bg);
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 900px;
+  perspective-origin: 50% 35%;
+  background: var(--color-bg);
+}
+
+/* Atmospheric light sources */
+.scene__sky {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 45% 35% at 50% 30%, rgb(var(--glow-1) / 0.16), transparent 70%),
+    radial-gradient(ellipse 35% 30% at 85% 15%, rgb(var(--glow-2) / 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 10% 70%, rgb(var(--glow-1) / 0.07), transparent 70%);
+  transform: translate3d(calc(var(--mx) * -12px), calc(var(--my) * -10px), 0);
+}
+
+/* Perspective floor grid; scrolling moves the camera forward. */
+.scene__floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -30%;
+  height: 90%;
+  transform-origin: 50% 0;
+  transform: rotateX(78deg) translate3d(calc(var(--mx) * -40px), 0, 0);
+  background-image:
+    linear-gradient(rgb(var(--glow-1) / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--glow-1) / 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: 0 calc(var(--scroll-px) * 0.6px);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent);
+  opacity: 0.55;
+}
+
+.scene__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.65));
+}
+
+.scene__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Bike: layered terrain ---------- */
+.scene__terrain {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 0;
+  width: 110%;
+  height: 70%;
+}
+
+.scene__ridge {
+  transform: translate3d(
+    calc(var(--mx) * var(--depth) * -40px),
+    calc(var(--scroll-px) * var(--depth) * -0.08px),
+    0
+  );
+}
+
+.scene__ridge path {
+  stroke: rgb(var(--glow-1) / 0.35);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.scene__ridge--far path {
+  stroke: rgb(var(--glow-2) / 0.45);
+}
+
+.scene__horizon {
+  stroke: rgb(var(--glow-2) / 0.35);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Textile: lab rings, light beams, fabric weave ---------- */
+.scene__lab {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.scene__beam {
+  position: absolute;
+  top: -10%;
+  width: 22vw;
+  height: 120%;
+  filter: blur(30px);
+  opacity: 0.5;
+  transform: translate3d(calc(var(--mx) * -30px), 0, 0) skewX(-12deg);
+}
+
+.scene__beam--a {
+  left: 12%;
+  background: linear-gradient(to bottom, rgb(var(--glow-2) / 0.35), transparent 70%);
+}
+
+.scene__beam--b {
+  right: 10%;
+  background: linear-gradient(to bottom, rgb(var(--glow-1) / 0.3), transparent 65%);
+}
+
+.scene__rings {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(76deg) translateZ(calc(var(--scroll-px) * -0.15px));
+}
+
+.scene__rings span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--glow-1) / 0.25);
+  translate: -50% -50%;
+}
+
+.scene__rings span:nth-child(1) {
+  width: 60vmax;
+  height: 60vmax;
+}
+
+.scene__rings span:nth-child(2) {
+  width: 90vmax;
+  height: 90vmax;
+  border-color: rgb(var(--glow-2) / 0.2);
+}
+
+.scene__rings span:nth-child(3) {
+  width: 130vmax;
+  height: 130vmax;
+  border-style: dashed;
+}
+
+.scene__weave {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image:
+    repeating-linear-gradient(45deg, rgb(var(--glow-1)) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-45deg, rgb(var(--glow-2)) 0 1px, transparent 1px 9px);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 35%, #000, transparent);
+}
+
+/* ---------- Warp transition between environments ---------- */
+.warp {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  perspective: 600px;
+  display: grid;
+  place-items: center;
+  animation: warp-fade 1.05s ease-out forwards;
+  background: radial-gradient(circle at 50% 45%, rgb(var(--glow-1) / 0.35), transparent 60%);
+}
+
+.warp span {
+  position: absolute;
+  width: 30vmin;
+  height: 30vmin;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--glow-1) / 0.8);
+  box-shadow:
+    0 0 30px rgb(var(--glow-1) / 0.6),
+    inset 0 0 30px rgb(var(--glow-2) / 0.4);
+  animation: warp-ring 0.9s cubic-bezier(0.5, 0, 0.75, 0) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+@keyframes warp-ring {
+  from {
+    transform: translateZ(-1400px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateZ(560px);
+    opacity: 0;
+  }
+}
+
+@keyframes warp-fade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Depth reveal of page modules ---------- */
+[data-reveal] {
+  transition:
+    opacity 0.8s var(--easing-standard),
+    transform 0.9s var(--easing-standard);
+}
+
+:root[data-effects='on'] [data-reveal='hidden'] {
+  opacity: 0;
+  transform: perspective(1200px) translate3d(0, 60px, -120px) rotateX(10deg);
+}
+
+/* ---------- Depth-aware tilt with specular glare ---------- */
+[data-tilt] {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.35s var(--easing-standard),
+    box-shadow 0.35s var(--easing-standard);
+}
+
+[data-tilt][data-tilting] {
+  transition: transform 0.08s linear;
+}
+
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 0%),
+    rgb(255 255 255 / 0.12),
+    transparent 45%
+  );
+  transition: opacity 0.3s;
+}
+
+[data-tilt][data-tilting]::after {
+  opacity: 1;
+}
+
+/* ---------- Effects off / reduced motion / reading / high contrast ---------- */
+:root[data-effects='off'] .scene__floor,
+:root[data-effects='off'] .scene__sky,
+:root[data-effects='off'] .scene__ridge,
+:root[data-effects='off'] .scene__beam {
+  transform: none;
+}
+
+:root[data-effects='off'] [data-tilt] {
+  transform: none;
+}
+
+:root[data-reading='simple'] .scene,
+:root[data-contrast='high'] .scene {
+  display: none;
+}
+
+:root[data-contrast='high'] [data-tilt]::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warp {
+    display: none;
+  }
+}
+
+/* 3D-tilted layers (reveal, terrain) must never create a horizontal scrollbar.
+   clip (not hidden) keeps position: sticky working. */
+.product-page {
+  overflow-x: clip;
+}

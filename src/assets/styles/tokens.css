@@ -1,0 +1,68 @@
+/*
+ * Design tokens — single source of truth for visual decisions.
+ * Sizes are in rem so the user's text-size setting scales the whole UI.
+ * Contrast ratios in comments are computed (WCAG 2 formula) against --color-bg / --color-surface; all meet AA (≥ 4.5:1) for body text.
+ */
+:root {
+  /* Colour — neutrals */
+  --color-bg: #ffffff;
+  --color-surface: #f5f4f0;
+  --color-text: #1b1b1f; /* 17.17 / 15.60 */
+  --color-text-muted: #55565c; /* 7.31 / 6.64 */
+  --color-border: #d6d5cf;
+
+  /* Colour — brand & feedback */
+  --color-accent: #3643ba; /* 7.87 / 7.15 */
+  --color-accent-contrast: #ffffff; /* on --color-accent: 7.87 */
+  --color-success: #1d6b3a; /* 6.53 / 5.93 */
+  --color-warning: #8a4b00; /* 6.80 / 6.18 */
+  --color-danger: #b0172b; /* 6.99 / 6.35 */
+  --color-focus: #3643ba;
+  --color-surface-soft: #e7e9fb;
+  --color-promo: #b0172b;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
+  --line-height-tight: 1.2;
+  --line-height-body: 1.6;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --heading-transform: none;
+  --heading-tracking: -0.01em;
+  --heading-weight: 800;
+
+  /* Spacing (4px base at default text size) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Shape & layout */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --content-max-width: 72rem;
+  --reading-max-width: 65ch;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

@@ -1,0 +1,430 @@
+/* ---------- Stage layout: intro | showroom | buy console ---------- */
+.hero {
+  position: relative;
+  overflow-x: clip;
+  padding: var(--space-6) clamp(1rem, 3vw, 2.5rem) var(--space-12);
+}
+
+.heroGrid {
+  display: grid;
+  /* minmax(0, …) lets scrollable strips shrink instead of widening the page */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'intro' 'stage' 'console';
+  gap: var(--space-6);
+  max-width: 96rem;
+  margin-inline: auto;
+}
+
+.intro {
+  grid-area: intro;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  animation: slide-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.stage {
+  grid-area: stage;
+  min-width: 0;
+}
+
+.console {
+  grid-area: console;
+  min-width: 0;
+  animation: slide-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms both;
+}
+
+@media (min-width: 56rem) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr);
+    grid-template-areas: 'intro intro' 'stage console';
+    align-items: start;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .console {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .heroGrid {
+    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.6fr) minmax(20rem, 0.9fr);
+    grid-template-areas: 'intro stage console';
+  }
+
+  .intro {
+    position: sticky;
+    top: 6rem;
+    padding-top: var(--space-8);
+  }
+}
+
+/* ---------- Intro (title block) ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font: var(--font-weight-bold) var(--font-size-sm) / 1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.signal {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px rgb(var(--glow-1));
+  animation: blink 2s ease-in-out infinite;
+}
+
+.brand {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  line-height: 1.02;
+  background: linear-gradient(180deg, var(--color-text) 55%, rgb(var(--glow-1) / 0.85));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 40px rgb(var(--glow-1) / 0.25);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+
+:global(:root[data-experience='bike']) .title {
+  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 2.6rem);
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 80rem) {
+  .title {
+    font-size: clamp(2rem, 0.6rem + 1.9vw, 2.75rem);
+  }
+
+  :global(:root[data-experience='bike']) .title {
+    font-size: clamp(1.6rem, 0.5rem + 1.5vw, 2.2rem);
+  }
+}
+
+.title:focus {
+  outline: none;
+}
+
+.catchline {
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+  white-space: pre-line;
+  max-width: var(--reading-max-width);
+  color: var(--color-text-muted);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Rating ---------- */
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.stars {
+  position: relative;
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+  color: var(--color-border);
+  line-height: 1;
+}
+
+.stars::after {
+  content: '★★★★★';
+  position: absolute;
+  inset: 0;
+  width: var(--fill);
+  overflow: hidden;
+  color: #f5a524;
+}
+
+/* ---------- Practice levels ---------- */
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.levelChip {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-soft);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Buy box ---------- */
+.buyBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.price p {
+  margin: 0;
+}
+
+.priceLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.priceCurrent,
+.priceCurrentPromo {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.priceCurrentPromo {
+  color: var(--color-promo);
+}
+
+.previous {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.discount {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-promo);
+  color: var(--color-bg);
+  font-weight: 800;
+  font-size: var(--font-size-sm);
+}
+
+.promoEnd {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-promo);
+}
+
+.expired {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Variant picker ---------- */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.swatches,
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.swatchLabel {
+  position: relative;
+  cursor: pointer;
+}
+
+.swatchInput,
+.sizeInput {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.swatch {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 0.25);
+  box-shadow:
+    0 0 0 3px var(--color-surface),
+    0 0 0 4px var(--color-border);
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.swatchInput:checked + .swatch {
+  box-shadow:
+    0 0 0 3px var(--color-surface),
+    0 0 0 5px var(--color-accent);
+}
+
+.swatchInput:focus-visible + .swatch {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 6px;
+}
+
+.sizeLabel {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 4rem;
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard);
+}
+
+.sizeLabel:hover {
+  border-color: var(--color-accent);
+}
+
+.sizeLabel:has(.sizeInput:checked) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.sizeLabel:has(.sizeInput:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.sizeUnavailable {
+  color: var(--color-text-muted);
+  border-style: dashed;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.sizeUnavailable:hover {
+  border-color: var(--color-border);
+}
+
+/* ---------- Availability ---------- */
+.availability {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.availabilityList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.availabilityList li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-bold);
+}
+
+.dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ok .dot {
+  background: var(--color-success);
+}
+
+.ko .dot {
+  background: transparent;
+  border: 2px solid var(--color-text-muted);
+}
+
+.snapshot {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+:global(:root[data-effects='off']) .intro,
+:global(:root[data-effects='off']) .console,
+:global(:root[data-effects='off']) .signal {
+  animation: none;
+}
+
+:global(:root[data-contrast='high']) .title {
+  background: none;
+  color: var(--color-text);
+  text-shadow: none;
+}

@@ -1,0 +1,96 @@
+/*
+ * Experience themes — "Laboratoire Decathlon 2026".
+ * ProductPage sets data-experience on <html>; components only use semantic
+ * tokens, so each product gets its own environment and visual identity.
+ * Contrast ratios (WCAG 2) are computed: text / bg, text / surface, text / surface-soft.
+ * Glass surfaces are dark-tinted and sit on a dark background, so text keeps
+ * at least the surface ratio.
+ */
+
+/* Textile: sports-science lab — midnight navy, electric cyan, violet light.
+   Also the default palette (loading and error screens). */
+:root,
+:root[data-experience='textile'] {
+  color-scheme: dark;
+  --color-bg: #050918;
+  --color-surface: #0c1330;
+  --color-surface-soft: #131c44;
+  --color-text: #eaf1ff; /* 17.50 / 16.09 / 14.50 */
+  --color-text-muted: #9fb0d8; /* 9.14 / 8.40 / 7.58 */
+  --color-border: #26346b;
+  --color-accent: #55e6ff; /* 13.36 / 12.29 / 11.08 */
+  --color-accent-2: #a493ff; /* 7.74 / 7.12 / 6.42 */
+  --color-accent-contrast: #050918; /* 13.36 on accent */
+  --color-success: #5ee6a8; /* 12.62 / 11.60 */
+  --color-danger: #ff9fbf;
+  --color-promo: #ff9fbf; /* 10.36 / 9.52 */
+  --color-focus: #55e6ff;
+  --radius-card: 1.5rem;
+  --radius-control: 999px;
+  --heading-transform: none;
+  --heading-tracking: -0.02em;
+  --heading-weight: 800;
+
+  /* Scene lighting */
+  --glow-1: 85 230 255; /* cyan, rgb triplet */
+  --glow-2: 164 147 255; /* violet */
+  --scene-floor: #0a1440;
+  --specimen-light: #f2f2f4; /* matches the official studio backdrop */
+  --glass-bg: linear-gradient(160deg, rgb(20 30 72 / 0.78), rgb(9 14 38 / 0.86));
+  --glass-border: rgb(120 170 255 / 0.22);
+  --glass-highlight: rgb(160 220 255 / 0.18);
+}
+
+/* Bike: performance-engineering lab — graphite, ice cyan, restrained orange. */
+:root[data-experience='bike'] {
+  color-scheme: dark;
+  --color-bg: #08090b;
+  --color-surface: #111418;
+  --color-surface-soft: #191e25;
+  --color-text: #f3f5f8; /* 18.24 / 16.91 / 15.34 */
+  --color-text-muted: #a3acb9; /* 8.69 / 8.05 / 7.31 */
+  --color-border: #2a323d;
+  --color-accent: #3cf0ff; /* 14.32 / 13.28 / 12.04 */
+  --color-accent-2: #ff8a3d; /* 8.49 / 7.88 / 7.14 */
+  --color-accent-contrast: #08090b; /* 14.32 on accent */
+  --color-success: #5ee6a8; /* 12.67 / 11.75 */
+  --color-danger: #ff9b9b;
+  --color-promo: #ff8a3d; /* 8.49 / 7.88 */
+  --color-focus: #3cf0ff;
+  --radius-card: 0.375rem;
+  --radius-control: 0.25rem;
+  --heading-transform: uppercase;
+  --heading-tracking: 0.04em;
+  --heading-weight: 800;
+
+  --glow-1: 60 240 255;
+  --glow-2: 255 138 61;
+  --scene-floor: #0d1116;
+  --specimen-light: #f3f3f3;
+  --glass-bg: linear-gradient(170deg, rgb(28 33 41 / 0.86), rgb(13 15 19 / 0.92));
+  --glass-border: rgb(120 220 255 / 0.16);
+  --glass-highlight: rgb(200 240 255 / 0.12);
+}
+
+/* Shared glass recipe, used by panels across the page. */
+:root {
+  --glass-blur: blur(10px);
+  --glass-shadow:
+    0 1px 0 0 var(--glass-highlight) inset, 0 0 0 1px var(--glass-border) inset,
+    0 24px 48px -28px rgb(0 0 0 / 0.75);
+}
+
+/* ---------- Reinforced contrast (DisplayToolbar): solid surfaces, no glow ---------- */
+:root[data-contrast='high'] {
+  --color-text: #ffffff;
+  --color-text-muted: #f1f4fa;
+  --color-border: #d0d6e0;
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-soft: #11141a;
+  --glass-bg: #000000;
+  --glass-border: #d0d6e0;
+  --glass-highlight: transparent;
+  --glass-blur: none;
+  --glass-shadow: 0 0 0 2px #d0d6e0 inset;
+}
