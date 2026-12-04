@@ -1,0 +1,507 @@
+% Rapport de projet — Fiche produit caméléon (Nuit de l'Info 2026, défi Decathlon Digital)
+% Compiler avec pdfLaTeX (réglage par défaut d'Overleaf).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{dktblue}{HTML}{3643BA}
+\definecolor{cyanlab}{HTML}{0E8FA8}
+\definecolor{orangelab}{HTML}{D9661F}
+\definecolor{softgrey}{HTML}{F2F4F8}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+% ---------- Styles des diagrammes ----------
+\tikzset{
+  box/.style={draw=dktblue!70, fill=white, rounded corners=3pt, align=center,
+    font=\footnotesize, inner sep=4pt, text width=#1,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  box/.default={3.1cm},
+  opt/.style={box=#1, dashed, draw=orangelab, fill=orangelab!6},
+  opt/.default={3.1cm},
+  choice/.style={draw=cyanlab, fill=cyanlab!8, rounded corners=8pt, align=center,
+    font=\footnotesize, inner sep=4pt, text width=#1,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  choice/.default={2.8cm},
+  flow/.style={-{Stealth[length=2.2mm]}, thick, draw=dktblue!80},
+  optflow/.style={-{Stealth[length=2.2mm]}, thick, dashed, draw=orangelab},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt},
+  group/.style={draw=dktblue!25, fill=softgrey, rounded corners=6pt, inner sep=7pt},
+  grouptitle/.style={font=\scriptsize\bfseries, text=dktblue},
+  uc/.style={ellipse, draw=dktblue!70, fill=white, align=center, font=\footnotesize,
+    text width=#1, inner sep=0pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  uc/.default={2.7cm},
+  ucopt/.style={uc=#1, dashed, draw=orangelab, fill=orangelab!6},
+  ucopt/.default={2.7cm},
+  assoc/.style={thick, draw=dktblue!80},
+  ext/.style={-{Stealth[length=2mm]}, dashed, draw=dktblue!60},
+  actor/.pic={
+    \draw[thick, draw=dktblue] (0,0.62) circle (0.17);
+    \draw[thick, draw=dktblue] (0,0.45) -- (0,-0.05) (-0.3,0.25) -- (0.3,0.25)
+      (0,-0.05) -- (-0.24,-0.5) (0,-0.05) -- (0.24,-0.5);
+  },
+}
+
+\title{\textbf{Fiche produit caméléon}\\[2pt]
+  \large Rapport de projet --- Nuit de l'Info 2026\\
+  \normalsize Défi Decathlon Digital \og Description Produit Caméléon \fg}
+\author{}
+\date{4 décembre 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+% =====================================================================
+\section{Introduction et objectif du défi}
+
+Le défi demande une fiche produit qui \textbf{s'adapte} : au produit affiché, au niveau
+de l'utilisateur et à ses besoins d'accessibilité. Deux produits très différents sont
+fournis dans le jeu de données officiel :
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+Produit & Modèle & Couleur \\
+\midrule
+Chaussettes de sport hautes RS 100, lot de 3 (marque : DECATHLON) & 8795952 & blanc ultra \\
+Vélo gravel SRAM Apex 1x12v, GRVL AF Beige (marque : VAN RYSEL) & 8766974 & beige crème \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Notre réponse est une fiche \og caméléon \fg{} présentée comme un \textbf{showroom
+numérique} : même code, deux expériences distinctes (laboratoire textile pour les
+chaussettes, atelier technique pour le vélo), des descriptions adaptées au niveau et des
+outils d'aide au choix.
+
+Principe directeur : \textbf{le jeu de données officiel est la seule source de vérité}.
+Aucune caractéristique, aucun prix, aucun avis ni aucune disponibilité n'est inventé ;
+chaque valeur affichée porte un badge de provenance (donnée officielle, calcul,
+explication générale ou information indisponible).
+
+% =====================================================================
+\section{Fonctionnalités réalisées}
+
+\paragraph{Mise en page caméléon.}
+\begin{itemize}
+  \item Thème, typographie, ordre et contenu des sections propres à chaque produit,
+        définis dans \code{src/pages/experiences.ts}.
+  \item Changement de produit par l'en-tête, avec paramètre d'URL \code{?produit=} et
+        historique du navigateur ; transition animée en anneaux.
+\end{itemize}
+
+\paragraph{Showroom produit.}
+\begin{itemize}
+  \item Photo officielle mise en scène en CSS 3D : anneaux orbitaux qui traversent le
+        plan de la photo, reflet au sol, parallaxe à la souris, faisceau de balayage.
+  \item Mode \textbf{Analyse} : repères numérotés sur la première photo, chacun relié à
+        un point fort officiel du jeu de données (aucun repère sans donnée
+        correspondante).
+  \item Mode \textbf{Studio} (sans repères) et mode \textbf{Loupe} : zoom
+        $\times2$ à $\times4$ sur la photo officielle en 2000\,px (maille et renforts des
+        chaussettes, composants du vélo).
+  \item Repères techniques flottants issus des attributs officiels ; anneau de
+        composition calculé à partir du texte officiel (79\,\% coton, 18\,\% polyester\ldots).
+\end{itemize}
+
+\paragraph{Aide au choix.}
+\begin{itemize}
+  \item \emph{Chaussettes} : pointure $\rightarrow$ taille, calculateur de lots (prix
+        proportionnel, aucune remise de quantité n'existant dans les données),
+        durabilité, entretien, impact climat.
+  \item \emph{Vélo} : conseiller de taille (guide texte, schéma officiel, entrejambe)
+        sans extrapolation, carte stack\,/\,reach et tableau de géométrie transcrits des
+        images officielles, recommandations d'équipement tirées des phrases de la fiche,
+        carnet d'entretien, garantie et réparabilité.
+  \item Section \og Sur le terrain \fg{} / \og Pensées pour \fg{} : texte officiel
+        \og conçu pour \fg, niveaux de pratique, sports référencés ; pour le vélo,
+        charge maximale (110\,kg), largeur et pression des pneus, conseil de stockage.
+\end{itemize}
+
+\paragraph{Personnalisation et accessibilité.}
+\begin{itemize}
+  \item Descriptions \textbf{débutant / intermédiaire / expert}, chaque phrase citant
+        ses sources.
+  \item Lecture audio, taille du texte, contraste renforcé, lecture simplifiée,
+        désactivation des effets 3D ; préférences mémorisées.
+\end{itemize}
+
+\paragraph{Préparées mais inactives} (voir section~\ref{sec:limites}) : visionneuse 3D de
+modèles générés, IA en direct, tri et résumé des avis.
+
+% =====================================================================
+\section{Pile technique}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Domaine & Choix \\
+\midrule
+Application & React 19, TypeScript 6 (mode strict), Vite 8 \\
+Validation & Zod 4 (schéma du JSON brut, réponses de l'IA) \\
+Styles & CSS Modules, variables CSS par expérience, CSS 3D \\
+3D (facultatif) & three.js 0.181 (GLTFLoader, OrbitControls), chargé à la demande \\
+IA & SDK officiel \code{@anthropic-ai/sdk}, fonction serveur Vercel facultative \\
+Audio & API Web Speech du navigateur (fr-FR) \\
+Qualité & Vitest, Testing Library, axe-core, ESLint (strict + jsx-a11y), Prettier \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Aucun framework UI, routeur ni gestionnaire d'état externe : l'URL et
+\code{localStorage} suffisent.
+
+% =====================================================================
+\section{Architecture du système}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 9mm]
+  % Données
+  \node[box=3.7cm] (raw) {Jeu de données officiel\\\code{src/data/raw/*.json}};
+  \node[box=3.7cm, below=of raw] (enr) {Transcriptions des schémas\\\code{velo-charts.json}};
+  \node[box=3.7cm, below=of enr] (gen) {Descriptions pré-générées\\\code{descriptions.json}};
+  % Services
+  \node[box=3.2cm, right=of raw] (cat) {\code{catalog.ts}\\chargement à la demande};
+  \node[box=3.2cm, below=of cat] (zod) {Schéma Zod\\\code{types/raw.ts}};
+  \node[box=3.2cm, below=of zod] (norm) {\code{normalize/*}\\faits sourcés};
+  \node[box=3.2cm, below=of norm] (rules) {\code{rules/*}\\tailles, offres, conseils};
+  \node[box=3.2cm, below=of rules] (ai) {\code{ai/*}\\fiche de faits, validateur, repli};
+  % Interface
+  \node[box=3.2cm, right=of cat] (app) {\code{App}\\paramètre \code{?produit=}};
+  \node[box=3.2cm, below=of app] (pref) {Préférences\\\code{localStorage}};
+  \node[box=3.2cm, below=of pref] (page) {\code{ProductPage}\\sections selon l'expérience};
+  \node[box=3.2cm, below=of page] (show) {\code{Showroom}\\Analyse, Studio, Loupe};
+  \node[opt=3.2cm, below=of show] (view) {\code{ModelViewer} three.js\\(facultatif)};
+  % API
+  \node[opt=3.5cm, below=12mm of ai] (api) {\code{api/personalize.ts}\\fonction Vercel facultative,\\clé côté serveur};
+
+  \begin{scope}[on background layer]
+    \node[group, fit=(raw)(gen), label={[grouptitle]above:Données}] {};
+    \node[group, fit=(cat)(ai), label={[grouptitle]above:Services}] {};
+    \node[group, fit=(app)(view), label={[grouptitle]above:Interface React}] {};
+  \end{scope}
+
+  \draw[flow] (raw) -- (cat);
+  \draw[flow] (cat) -- (zod);
+  \draw[flow] (zod) -- (norm);
+  \draw[flow] (enr.east) -- (norm.west);
+  \draw[flow] (norm) -- (rules);
+  \draw[flow] (gen.east) -- (ai.west);
+  \draw[flow] (norm.west) to[out=200,in=160,looseness=1.3] (ai.west);
+  \draw[flow] (rules.east) -- (page.west);
+  \draw[flow] (ai.east) -- (page.west);
+  \draw[flow] (app) -- (pref);
+  \draw[flow] (pref) -- (page);
+  \draw[flow] (page) -- (show);
+  \draw[optflow] (show) -- (view);
+  \draw[optflow] ([xshift=-6mm]ai.south) -- node[lbl,left]{requête facultative} ([xshift=-6mm]api.north);
+  \draw[optflow] ([xshift=6mm]api.north) -- node[lbl,right]{réponse revalidée} ([xshift=6mm]ai.south);
+\end{tikzpicture}
+\caption{Architecture. Traits pleins : actif ; tirets orange : facultatif ou non activé.}
+\end{figure}
+
+\begin{itemize}
+  \item Chaque fichier de données est un \textbf{chunk séparé}, chargé uniquement quand
+        le produit est affiché. three.js forme lui aussi des chunks séparés, jamais
+        téléchargés tant qu'aucun modèle n'est déclaré.
+  \item La normalisation transforme le JSON brut en un modèle de domaine où chaque
+        valeur est un \code{Fact} (valeur + source) ou une information explicitement
+        indisponible. Les conflits du jeu de données (par exemple poids 10,5\,kg contre
+        10,88\,kg) sont conservés et affichés dans \og Transparence des données \fg.
+  \item Les composants ne contiennent aucune donnée produit : tout passe par les services.
+\end{itemize}
+
+% =====================================================================
+\section{Parcours utilisateur principal}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[box=2.8cm] (a) at (0,0) {Arrivée sur la fiche\\(chaussettes par défaut)};
+  \node[choice=2.6cm] (b) at (3.5,0) {Choix du produit\\dans l'en-tête};
+  \node[box=2.8cm] (c1) at (7.2,0.9) {Laboratoire textile};
+  \node[box=2.8cm] (c2) at (7.2,-0.9) {Atelier technique, transition en anneaux};
+  \node[box=2.9cm] (d) at (10.9,0) {Exploration du showroom : Analyse, Studio, Loupe};
+  \node[box=2.9cm] (e) at (10.9,-2.7) {Personnalisation : niveau, audio, texte, contraste};
+  \node[choice=2.4cm] (f) at (7.2,-2.7) {Aide au choix};
+  \node[box=3.1cm] (g1) at (5.3,-4.6) {Chaussettes : pointure $\rightarrow$ taille, nombre de lots};
+  \node[box=3.1cm] (g2) at (9.1,-4.6) {Vélo : taille, entrejambe, stack\,/\,reach, équipement, atelier};
+  \node[box=4.6cm] (h) at (7.2,-6.5) {Informations d'achat : prix, taille choisie, disponibilité au relevé du 16/11/2026};
+
+  \draw[flow] (a) -- (b);
+  \draw[flow] (b.north) |- node[lbl,pos=0.25,left]{Chaussettes} (c1.west);
+  \draw[flow] (b.south) |- node[lbl,pos=0.25,left]{Vélo} (c2.west);
+  \draw[flow] (c1.east) -- (d.west);
+  \draw[flow] (c2.east) -- (d.west);
+  \draw[flow] (d) -- (e);
+  \draw[flow] (e) -- (f);
+  \draw[flow] (f) -- (g1);
+  \draw[flow] (f) -- (g2);
+  \draw[flow] (g1) -- (h);
+  \draw[flow] (g2) -- (h);
+\end{tikzpicture}
+\caption{Parcours : choix du produit, exploration, personnalisation, aide au choix, achat.}
+\end{figure}
+
+La taille choisie dans un conseiller est synchronisée avec l'encart d'achat et, pour le
+vélo, avec la colonne mise en évidence dans le tableau de géométrie et la carte
+stack\,/\,reach. Les prix et stocks sont présentés comme un \textbf{instantané} daté,
+jamais comme des données en temps réel ; le nombre de magasins est un décompte des codes
+magasins du jeu de données, sans adresse ni stock par magasin.
+
+\subsection*{Cas d'utilisation}
+
+Le diagramme ci-dessous résume ce que le visiteur peut faire sur la fiche. Les cas en
+tirets orange sont prêts dans le code mais non activés.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  % Acteurs
+  \pic at (0,0) {actor};
+  \node[font=\footnotesize, align=center] at (0,-0.85) {Visiteur};
+  \coordinate (v) at (0.35,0.1);
+  \pic[dashed] at (13.1,-0.6) {actor};
+  \node[font=\footnotesize, align=center, text=orangelab] at (13.1,-1.6)
+    {Claude\\(API, facultatif)};
+  \coordinate (cl) at (12.75,-0.5);
+  % Cas principaux
+  \node[uc] (u1) at (5,3.1)  {Choisir un produit};
+  \node[uc] (u2) at (5,1.85) {Explorer le showroom (Analyse, Studio, Loupe)};
+  \node[uc] (u3) at (5,0.6)  {Régler l'affichage et l'accessibilité};
+  \node[uc] (u4) at (5,-0.65) {Lire la description adaptée à son niveau};
+  \node[uc] (u5) at (5,-1.9) {Trouver sa taille};
+  \node[uc] (u6) at (5,-3.15) {Consulter les informations d'achat};
+  % Extensions
+  \node[uc] (e1) at (9.3,1.2)  {Écouter la description};
+  \node[ucopt] (e2) at (9.3,-0.3) {Reformuler la description (IA en direct)};
+  \node[uc] (e3) at (9.3,-2.55) {Vérifier la source d'une valeur};
+  % Limite du système
+  \begin{scope}[on background layer]
+    \node[group, fit=(u1)(u6)(e1)(e3), inner sep=10pt] (sys) {};
+  \end{scope}
+  \node[grouptitle, anchor=north east] at (sys.north east) {Fiche produit caméléon};
+  % Associations
+  \foreach \u in {u1,u2,u3,u4,u5,u6} \draw[assoc] (v) -- (\u.west);
+  \draw[assoc, dashed, draw=orangelab] (cl) -- (e2.east);
+  % Relations « étend »
+  \draw[ext] (e1.west) -- node[lbl, above, sloped] {«étend»} (u4.north east);
+  \draw[ext] (e2.west) -- node[lbl, below, sloped] {«étend»} (u4.east);
+  \draw[ext] (e3.west) -- node[lbl, above, sloped] {«étend»} (u5.east);
+  \draw[ext] (e3.south west) -- node[lbl, below, sloped] {«étend»} (u6.east);
+\end{tikzpicture}
+\caption{Cas d'utilisation du visiteur. Tirets orange : prêt mais non activé.}
+\end{figure}
+
+\paragraph{Cas détaillé : trouver la taille de son vélo.}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Acteur & Visiteur. \
+Objectif & Choisir la taille du vélo gravel à partir des seules sources officielles. \
+Précondition & La fiche du vélo est affichée (atelier technique). \
+\midrule
+Scénario nominal &
+  1.~Le visiteur ouvre le conseiller de taille et saisit sa taille (100 à 230\,cm),
+  et éventuellement son entrejambe (50 à 120\,cm).\newline
+  2.~Le système cherche la taille correspondante dans chaque source : le guide texte,
+  le schéma officiel et, si l'entrejambe est saisi, les plages d'entrejambe du schéma.\newline
+  3.~Il affiche la taille recommandée et la suggestion de chaque source.\newline
+  4.~Le visiteur clique sur \og Choisir la taille \fg.\newline
+  5.~La taille est reportée dans l'encart d'achat, la colonne du tableau de géométrie
+  et la carte stack\,/\,reach. \
+\midrule
+Variantes &
+  2a.~Mesure hors des bornes de saisie : message d'erreur, aucune recommandation.\newline
+  2b.~Mesure en dehors des guides publiés : aucune extrapolation ; le système recommande
+  un essai en magasin.\newline
+  3a.~Deux tailles possibles ou sources en désaccord : la plus petite est retenue et le
+  conseil officiel \og entre deux tailles \fg{} est cité avec sa source. \
+\midrule
+Postcondition & La taille choisie est la même dans toute la fiche ; les prix et la
+  disponibilité restent ceux du relevé du 16/11/2026. \
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% =====================================================================
+\section{Traitement des données et personnalisation par IA}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 7mm, scale=0.95, transform shape]
+  \node[box=2.2cm] (raw) {JSON officiel};
+  \node[choice=2.2cm, right=of raw] (v) {Validation Zod};
+  \node[box=2.6cm, below=of v] (err) {Écran d'erreur explicite};
+  \node[box=2.6cm, right=of v] (n) {Normalisation\\faits sourcés, conflits};
+  \node[box=2.6cm, right=of n] (fs) {Fiche de faits\\identifiants de faits};
+  \node[box=2.6cm, below=12mm of fs] (pre) {Textes pré-générés par niveau};
+  \node[choice=3.6cm, left=of pre] (chk) {Validateur : faits cités existants, chiffres présents dans les faits, ni prix ni stock};
+  \node[box=2.6cm, below=10mm of chk] (ok) {Affichage phrase par phrase avec sources};
+  \node[box=2.6cm, left=of ok] (fb) {Texte de repli composé depuis les faits};
+  \node[opt=3.0cm, below=10mm of pre] (live) {\code{api/personalize}\\(non activée)};
+
+  \draw[flow] (raw) -- (v);
+  \draw[flow] (v) -- node[lbl,right]{invalide} (err);
+  \draw[flow] (v) -- node[lbl,above]{valide} (n);
+  \draw[flow] (n) -- (fs);
+  \draw[flow] (fs) -- (pre);
+  \draw[flow] (pre) -- (chk);
+  \draw[flow] (chk) -- node[lbl,right]{conforme} (ok);
+  \draw[flow] (chk.south west) -- node[lbl,left]{rejeté} (fb.north);
+  \draw[flow] (fb) -- (ok);
+  \draw[optflow] (fs.east) to[out=-30,in=0] node[lbl,right]{bouton \og Reformuler \fg} (live.east);
+  \draw[optflow] (live.west) to[out=180,in=-60] node[lbl,below]{réponse} (chk.south east);
+\end{tikzpicture}
+\caption{Des données officielles à l'affichage validé, avec repli.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Descriptions par niveau.} Les textes ont été rédigés le 3 décembre 2026
+        par Claude (Anthropic), via Claude Code, uniquement à partir de la fiche de faits.
+        Ils sont \textbf{revalidés à chaque affichage} : chaque phrase doit citer des
+        faits existants, chaque nombre doit figurer dans les faits cités, et les
+        superlatifs non sourcés, prix et stocks sont refusés. En cas d'échec, un texte
+        factuel de repli est composé automatiquement.
+  \item \textbf{IA en direct (facultative, non activée).} La fonction serveur
+        \code{api/personalize.ts} appelle Claude avec une sortie structurée ; la clé
+        reste côté serveur. Elle n'est pas déployée : sans clé, elle répond 503 (404 en
+        développement local) et l'interface l'indique clairement en conservant le texte
+        vérifié. Toute réponse future serait revalidée côté client avant affichage.
+  \item \textbf{Avis.} Le jeu de données ne contient que la note moyenne et le nombre
+        d'avis, pas leur texte. Le moteur de tri et de résumé des avis existe et est
+        testé, mais reste \textbf{désactivé} : aucun avis ni résumé n'est inventé.
+\end{itemize}
+
+\subsection*{Visionneuse 3D (architecture facultative)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 6mm, scale=0.93, transform shape]
+  \node[box=3.3cm] (m) {Manifeste\\\code{showroom/models.ts}\\(vide aujourd'hui)};
+  \node[choice=2.5cm, right=10mm of m] (q) {Modèle déclaré pour ce produit ?};
+  \node[box=2.8cm, below=of q] (p) {Modes photo uniquement : Analyse, Studio, Loupe};
+  \node[opt=2.4cm, right=of q] (b) {Bouton \og 3D (IA) \fg};
+  \node[opt=2.6cm, right=of b] (l) {\code{React.lazy}\\import dynamique de three.js};
+  \node[opt=2.6cm, below=of l] (g) {GLTFLoader\\GLB dans \code{public/models}};
+  \node[opt=2.6cm, below=of g] (r) {Rendu three.js : lumières, ombre, cadrage automatique};
+  \node[opt=2.4cm, left=of r] (i) {OrbitControls : rotation, zoom, pincement};
+  \node[box=2.6cm, right=of g] (e) {Échec : message de repli, photos disponibles};
+  \node[box=2.6cm, below=of r] (t) {Mention : modèle généré par IA, approximatif};
+
+  \draw[flow] (m) -- (q);
+  \draw[flow] (q) -- node[lbl,right]{non} (p);
+  \draw[optflow] (q) -- node[lbl,above]{oui} (b);
+  \draw[optflow] (b) -- (l);
+  \draw[optflow] (l) -- (g);
+  \draw[optflow] (g) -- (r);
+  \draw[optflow] (r) -- (i);
+  \draw[optflow] (g) -- (e);
+  \draw[optflow] (r) -- (t);
+\end{tikzpicture}
+\caption{Chaîne de la visionneuse 3D. Branche orange : prête mais non utilisée tant que le manifeste est vide.}
+\end{figure}
+
+La chaîne complète a été vérifiée dans le navigateur avec un cube de test neutre, retiré
+ensuite. \textbf{Aucun modèle 3D de produit n'est intégré} : la génération avec Meshy
+(multi-image vers 3D à partir de photos officielles du même SKU et de la même couleur,
+environ 30 crédits par modèle) n'a pas pu être lancée faute de session Meshy disponible
+dans l'environnement de développement. Le manifeste est donc vide et le mode 3D
+n'apparaît pas.
+
+% =====================================================================
+\section{Accessibilité et responsive design}
+
+\begin{itemize}
+  \item HTML sémantique (titres hiérarchisés, régions étiquetées, \code{fieldset} /
+        \code{legend}), lien d'évitement, navigation complète au clavier et focus visible.
+  \item Barre d'affichage : trois tailles de texte, contraste renforcé (surfaces pleines,
+        sans effets), lecture simplifiée, bouton \og Effets 3D \fg{} ; préférences
+        conservées.
+  \item Lecture audio de la description (synthèse vocale du navigateur, découpée en
+        phrases).
+  \item \code{prefers-reduced-motion} respecté : la scène reste composée mais ne bouge plus.
+  \item Contrastes calculés pour les deux thèmes (texte principal $\geq$ 14:1 sur le fond).
+  \item Trois colonnes sur grand écran, deux sur tablette, une sur mobile ; barre
+        d'outils défilante sur téléphone ; repères tactiles de 44\,px ; loupe utilisable
+        au toucher et par boutons.
+\end{itemize}
+
+% =====================================================================
+\section{Tests, résultats et limites}\label{sec:limites}
+
+\begin{table}[H]
+\centering\small
+\caption*{Vérifications du 4 décembre 2026}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Contrôle & Résultat \\
+\midrule
+Tests (Vitest) & \textbf{145 tests réussis}, 24 fichiers de test \\
+Audits axe-core & inclus dans 4 fichiers de test, aucune violation \\
+TypeScript (\code{tsc -b}) & aucune erreur \\
+ESLint & aucune erreur \\
+Prettier & conforme \\
+Build de production & réussi \\
+Navigateur (Chrome) & bureau 1440\,px, tablette 820\,px, mobile 390\,px : aucune erreur
+console, aucune requête en échec, aucun défilement horizontal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les tests couvrent les analyseurs de texte, la normalisation, les règles de taille et
+d'offre, le validateur d'IA, la synchronisation des fiches de faits, les sommes de
+contrôle du jeu de données brut et les composants principaux (showroom, loupe,
+conseillers, préférences).
+
+\paragraph{Limites actuelles.}
+\begin{itemize}
+  \item \textbf{Modèles 3D} : architecture prête, aucun modèle de produit généré ni intégré.
+  \item \textbf{IA en direct} : implémentée, non déployée ni activée ; les textes affichés
+        sont les textes pré-générés vérifiés ou le repli factuel.
+  \item \textbf{Avis} : texte absent du jeu de données, donc ni résumé sémantique ni tri.
+  \item \textbf{Sources externes} : les pages decathlon.fr refusant les requêtes
+        automatisées, rien n'a été vérifié hors du jeu de données.
+  \item \textbf{Seconde Vie et atelier} : conditions de reprise et réservation absentes des
+        données ; signalées comme indisponibles.
+  \item \textbf{Repères visuels} : positionnés à la main sur la première photo de chaque
+        produit.
+  \item \textbf{Marque} : la fiche indique DECATHLON pour les chaussettes (la description
+        mentionne Artengo) ; l'interface reprend le jeu de données tel quel.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+
+Le prototype démontre qu'une même base de code peut produire deux expériences produit
+réellement différentes, plus immersives qu'une fiche classique, sans jamais sacrifier
+l'exactitude : chaque information est sourcée, chaque texte généré est vérifié, et les
+fonctionnalités dépendant de données ou de services absents sont désactivées de façon
+explicite plutôt que simulées. Les prochaines étapes naturelles sont la génération et la
+revue des modèles 3D, l'activation de l'IA en direct sur le déploiement et l'intégration
+du texte des avis si Decathlon le met à disposition.
+
+\end{document}
