@@ -10,6 +10,8 @@ export interface Preferences {
   readonly fontScale: FontScale;
   readonly highContrast: boolean;
   readonly simpleReading: boolean;
+  /** 3D scene effects (parallax, particles, animated rings…). */
+  readonly effects: boolean;
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -17,6 +19,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   fontScale: 'normal',
   highContrast: false,
   simpleReading: false,
+  effects: true,
 };
 
 const KEY = 'fiche-cameleon:preferences';
@@ -34,6 +37,7 @@ export function parsePreferences(raw: string | null): Preferences {
         : 'normal',
       highContrast: data.highContrast === true,
       simpleReading: data.simpleReading === true,
+      effects: data.effects !== false,
     };
   } catch {
     return DEFAULT_PREFERENCES;

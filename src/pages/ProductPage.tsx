@@ -3,6 +3,7 @@ import { AccessoryAdvisor } from '../components/bike/AccessoryAdvisor.tsx';
 import { BikeSizeAdvisor } from '../components/bike/BikeSizeAdvisor.tsx';
 import { FitGeometryTable } from '../components/bike/FitGeometryTable.tsx';
 import { RepairPassport } from '../components/bike/RepairPassport.tsx';
+import { StackReachPlot } from '../components/bike/StackReachPlot.tsx';
 import { LevelDescription } from '../components/personal/LevelDescription.tsx';
 import { suggestedLevel } from '../components/personal/levels.ts';
 import { ProductHero } from '../components/product/ProductHero.tsx';
@@ -21,7 +22,9 @@ import {
   PackCalculator,
   SockSizeAdvisor,
 } from '../components/textile/SockTools.tsx';
+import { Environment } from '../components/scene/Environment.tsx';
 import { setPreferences, usePreferences } from '../hooks/usePreferences.ts';
+import { useEffectsEnabled } from '../hooks/useSceneMotion.ts';
 import type { Level } from '../services/ai/validate.ts';
 import type { Product } from '../types/product.ts';
 import { EXPERIENCES, type SectionId } from './experiences.ts';
@@ -75,7 +78,14 @@ function renderSection(id: SectionId, context: SectionContext) {
       return product.kind === 'textile' ? <DurabilityPanel product={product} /> : null;
     case 'geometry':
       return product.kind === 'bike' ? (
-        <FitGeometryTable product={product} selectedSize={selectedSize} />
+        <>
+          <StackReachPlot
+            product={product}
+            selectedSize={selectedSize}
+            onSelectSize={sizeProps.onSelectSize}
+          />
+          <FitGeometryTable product={product} selectedSize={selectedSize} />
+        </>
       ) : null;
     case 'accessories':
       return product.kind === 'bike' ? <AccessoryAdvisor product={product} /> : null;
@@ -90,6 +100,7 @@ export function ProductPage({ product }: { product: Product }) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const preferences = usePreferences();
   const suggested = suggestedLevel(product);
+  const effects = useEffectsEnabled(preferences.effects);
   const context: SectionContext = {
     product,
     selectedSize,
@@ -111,24 +122,26 @@ export function ProductPage({ product }: { product: Product }) {
 
   return (
     <article className="product-page" data-kind={product.kind}>
+      <Environment key={product.kind} kind={product.kind} effects={effects} />
       <ProductHero
         product={product}
         eyebrow={experience.eyebrow}
         selectedSize={selectedSize}
         onSizeChange={setSelectedSize}
       />
-      {experience.sections.map((section) => {
-        const content = renderSection(section.id, context);
-        return content === null ? null : (
+      {experience.sections
+        .map((section) => ({ section, content: renderSection(section.id, context) }))
+        .filter(({ content }) => content !== null)
+        .map(({ section, content }, i) => (
           <Section
             key={section.id}
+            index={i + 1}
             title={section.title}
             {...(section.intro ? { intro: section.intro } : {})}
           >
             {content}
           </Section>
-        );
-      })}
+        ))}
       <div className="container" style={{ paddingBottom: 'var(--space-12)' }}>
         <DataTransparency product={product} />
       </div>

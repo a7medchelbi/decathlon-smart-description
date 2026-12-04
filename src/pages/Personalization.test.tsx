@@ -90,6 +90,7 @@ describe('preferences parsing', () => {
       fontScale: 'normal',
       highContrast: false,
       simpleReading: false,
+      effects: true,
     });
   });
 });

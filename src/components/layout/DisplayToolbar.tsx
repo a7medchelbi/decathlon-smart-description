@@ -57,6 +57,14 @@ export function DisplayToolbar() {
         <button
           type="button"
           className={styles.toggle}
+          aria-pressed={preferences.effects}
+          onClick={() => setPreferences({ effects: !preferences.effects })}
+        >
+          Effets 3D
+        </button>
+        <button
+          type="button"
+          className={styles.toggle}
           aria-pressed={preferences.simpleReading}
           onClick={() => setPreferences({ simpleReading: !preferences.simpleReading })}
         >

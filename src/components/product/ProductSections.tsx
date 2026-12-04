@@ -10,7 +10,11 @@ export function Highlights({ product }: { product: Product }) {
   return (
     <ol className={styles.highlights}>
       {product.benefits.map((benefit) => (
-        <li key={benefit.label.source.kind + benefit.label.value} className={styles.highlight}>
+        <li
+          key={benefit.label.source.kind + benefit.label.value}
+          className={styles.highlight}
+          data-tilt=""
+        >
           <h3 className={styles.highlightTitle}>{capitalize(benefit.label.value)}</h3>
           <p className={styles.highlightText}>
             {benefit.text.value}

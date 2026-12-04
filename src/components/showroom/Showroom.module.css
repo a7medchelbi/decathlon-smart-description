@@ -1,0 +1,666 @@
+/*
+ * Showroom: an official photo staged as the hero of a 3D lab.
+ * The rig is a real preserve-3d space: the orbital rings are tilted planes that
+ * intersect the photo plane, so half of each ring passes in front of the
+ * product and half behind it. The rig turns slightly with the pointer
+ * (--mx/--my from useSceneMotion). Everything still reads as a photo.
+ */
+
+.showroom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  min-width: 0;
+}
+
+.viewport {
+  position: relative;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+}
+
+.rig {
+  position: relative;
+  width: min(100%, 40rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my) * -7deg)) rotateY(calc(var(--mx) * 11deg));
+  transition: transform 120ms linear;
+}
+
+/* Light pool matching the studio backdrop of the official photos. */
+.halo {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--specimen-light) 0 40%, transparent 72%),
+    radial-gradient(closest-side, rgb(var(--glow-1) / 0.35), transparent);
+  opacity: 0.16;
+  transform: translateZ(-160px);
+}
+
+.platform {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--ground-line, 78) * 1%);
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(var(--glow-1) / 0.35), transparent 70%),
+    repeating-radial-gradient(circle, transparent 0 14px, rgb(var(--glow-1) / 0.16) 14px 15px);
+  transform: translate(-50%, -50%) rotateX(82deg);
+  mask-image: radial-gradient(closest-side, #000 60%, transparent);
+}
+
+.showroom[data-kind='textile'] .platform {
+  --ground-line: 80;
+}
+
+.showroom[data-kind='bike'] .platform {
+  --ground-line: 82;
+  width: 115%;
+}
+
+/* ---------- Orbital rings (tilted planes crossing the photo plane) ---------- */
+.ring {
+  position: absolute;
+  left: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgb(var(--glow-1) / 0.32);
+  border-top-color: rgb(var(--glow-1) / 0.95);
+  border-right-color: rgb(var(--glow-2) / 0.65);
+  box-shadow:
+    0 0 18px rgb(var(--glow-1) / 0.25),
+    inset 0 0 18px rgb(var(--glow-1) / 0.18);
+  pointer-events: none;
+}
+
+.ringA {
+  top: 80%;
+  width: 96%;
+  transform: translate(-50%, -50%) rotateX(78deg) rotateZ(var(--spin, 0deg));
+  animation: spin 18s linear infinite;
+}
+
+.ringB {
+  top: 52%;
+  width: 82%;
+  border-width: 1px;
+  transform: translate(-50%, -50%) rotateX(72deg) rotateY(-14deg) rotateZ(var(--spin, 0deg));
+  animation: spin 26s linear infinite reverse;
+}
+
+.ringC {
+  top: 26%;
+  width: 48%;
+  border-style: dashed;
+  border-top-style: solid;
+  opacity: 0.8;
+  transform: translate(-50%, -50%) rotateX(80deg) rotateZ(var(--spin, 0deg));
+  animation: spin 12s linear infinite;
+}
+
+.showroom[data-kind='bike'] .ringA {
+  top: 82%;
+  width: 118%;
+}
+
+.showroom[data-kind='bike'] .ringB {
+  top: 56%;
+  width: 104%;
+}
+
+.showroom[data-kind='bike'] .ringC {
+  top: 30%;
+  width: 58%;
+}
+
+@property --spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin {
+  to {
+    --spin: 360deg;
+  }
+}
+
+/* ---------- Specimen ---------- */
+.specimen {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation:
+    arrive 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    float 7s ease-in-out 900ms infinite;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  /* fades the studio backdrop into the scene: a pool of light, no hard edges */
+  mask-image:
+    radial-gradient(var(--mask), #000 52%, transparent 100%),
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 9%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
+.reflection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0.22;
+  /* mirror around the ground line where the product touches the floor */
+  transform: translateY(calc((2 * var(--ground) - 1) * 100%)) scaleY(-1);
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent calc(var(--ground) * 100% - 20%),
+      #000 calc(var(--ground) * 100% - 1%),
+      transparent calc(var(--ground) * 100%)
+    ),
+    radial-gradient(ellipse 45% 50% at 50% 70%, #000, transparent);
+  mask-composite: intersect;
+}
+
+/* Scanning beam (Analyse mode) */
+.scan {
+  position: absolute;
+  inset: 8% 4%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(30px);
+}
+
+.scan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(var(--glow-1)), transparent);
+  box-shadow:
+    0 0 14px 2px rgb(var(--glow-1) / 0.7),
+    0 -40px 60px -20px rgb(var(--glow-1) / 0.25);
+}
+
+.showroom[data-mode='analyse'] .scan {
+  opacity: 1;
+}
+
+.showroom[data-mode='analyse'] .scan::before {
+  animation: scan 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* ---------- Hotspots ---------- */
+.hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-accent-contrast);
+  font: 800 0.875rem/1 var(--font-mono);
+  cursor: pointer;
+  transform: translateZ(60px);
+  animation: pop 500ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(600ms + var(--i) * 120ms) both;
+}
+
+.hotspot span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgb(var(--glow-1));
+  box-shadow:
+    0 0 0 4px rgb(var(--glow-1) / 0.25),
+    0 0 22px rgb(var(--glow-1) / 0.8);
+  transition:
+    transform var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard);
+}
+
+.hotspot::before {
+  content: '';
+  position: absolute;
+  inset: 0.25rem;
+  border-radius: 50%;
+  border: 1.5px solid rgb(var(--glow-1) / 0.8);
+  animation: ping 2.4s ease-out calc(var(--i) * 400ms) infinite;
+}
+
+.hotspot:hover span,
+.hotspot[aria-expanded='true'] span {
+  transform: scale(1.18);
+  background: rgb(var(--glow-2));
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.showroom[data-kind='bike'] .hotspot span {
+  border-radius: 0.3rem;
+}
+
+/* ---------- Floating read-outs ---------- */
+.readouts {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: calc(var(--space-6) * -1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: calc(var(--radius-card) * 0.6);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  translate: calc(var(--mx) * (var(--i) - 1.5) * -6px) calc(var(--my) * -6px);
+  animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(300ms + var(--i) * 90ms) both;
+}
+
+.readoutLabel {
+  font: var(--font-weight-bold) 0.6875rem/1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.readoutValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.donutRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.material {
+  --mat-0: rgb(var(--glow-1));
+  --mat-1: rgb(var(--glow-2));
+  --mat-2: #5ee6a8;
+  --mat-3: #ffd36e;
+  --mat-4: #ff9fbf;
+}
+
+.donut {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  mask-image: radial-gradient(circle, transparent 42%, #000 44%);
+}
+
+.materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem var(--space-2);
+  max-width: 15rem;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.materials span::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.modes {
+  display: inline-flex;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+.mode {
+  position: relative;
+  cursor: pointer;
+}
+
+.mode input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.mode span {
+  display: block;
+  min-height: 2.5rem;
+  padding: 0.55rem var(--space-4);
+  border-radius: var(--radius-control);
+  font: var(--font-weight-bold) 0.8125rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.mode input:checked + span {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.mode input:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Coverflow of official photos */
+.shots {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  perspective: 600px;
+}
+
+.shots li {
+  flex: none;
+  transform: rotateY(calc(var(--o) * -14deg)) translateZ(calc(var(--o) * var(--o) * -6px));
+  transition: transform var(--duration-base) var(--easing-standard);
+}
+
+.shot {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: calc(var(--radius-card) * 0.5);
+  overflow: hidden;
+  background: var(--specimen-light);
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.shot:hover,
+.shot[aria-pressed='true'] {
+  opacity: 1;
+}
+
+.shot[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 18px rgb(var(--glow-1) / 0.55);
+}
+
+.shot:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Hotspot panel (holographic card) ---------- */
+.panel {
+  position: relative;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    var(--glass-shadow),
+    0 0 0 1px rgb(var(--glow-1) / 0.45) inset;
+  animation: holo 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelKicker {
+  margin: 0;
+  font: var(--font-weight-bold) 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.panelKicker,
+.panelTitle {
+  padding-right: 5.5rem;
+}
+
+.panelTitle {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+}
+
+.panelText {
+  margin: 0;
+  max-width: var(--reading-max-width);
+  line-height: 1.55;
+}
+
+.panelClose {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.panelClose:hover {
+  border-color: var(--color-accent);
+}
+
+.panelClose:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.caption {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.82;
+    translate: 0 4% -200px;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -1.6% 0;
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    top: 0;
+  }
+  50% {
+    top: 100%;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes holo {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-18deg) translateY(-0.5rem);
+  }
+}
+
+/* ---------- Effects off, reduced motion, high contrast ---------- */
+:global(:root[data-effects='off']) .rig {
+  transform: none;
+}
+
+:global(:root[data-effects='off']) .showroom *,
+:global(:root[data-effects='off']) .showroom *::before {
+  animation: none !important;
+}
+
+:global(:root[data-effects='off']) .readout {
+  translate: none;
+}
+
+:global(:root[data-effects='off']) .showroom[data-mode='analyse'] .scan::before {
+  top: 62%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rig,
+  .readout {
+    transform: none;
+    translate: none;
+  }
+
+  .showroom *,
+  .showroom *::before {
+    animation: none !important;
+  }
+}
+
+:global(:root[data-contrast='high']) .halo,
+:global(:root[data-contrast='high']) .ring,
+:global(:root[data-contrast='high']) .platform,
+:global(:root[data-contrast='high']) .reflection,
+:global(:root[data-contrast='high']) .scan {
+  display: none;
+}
+
+:global(:root[data-contrast='high']) .photo {
+  mask-image: none;
+}
+
+:global(:root[data-contrast='high']) .hotspot span {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 0 3px #000000;
+}
+
+@media (min-width: 56rem) {
+  /* Holographic card floating on the side opposite to the marker. */
+  .panel {
+    position: absolute;
+    z-index: 3;
+    top: 4%;
+    width: min(46%, 22rem);
+  }
+
+  .panel[data-side='right'] {
+    right: 0;
+  }
+
+  .panel[data-side='left'] {
+    left: 0;
+  }
+}

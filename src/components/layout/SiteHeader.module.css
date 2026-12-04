@@ -1,9 +1,14 @@
-/* The header keeps the brand colours on every experience. */
+/* Floating glass command bar; Decathlon blue stays the brand anchor. */
 .header {
   position: relative;
   z-index: 15;
-  background: #3643ba;
-  color: #ffffff; /* 7.87 on #3643ba */
+  color: #ffffff;
+  background: linear-gradient(180deg, rgb(8 12 30 / 0.92), rgb(8 12 30 / 0.78));
+  backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    0 1px 0 0 rgb(54 67 186 / 0.9),
+    0 8px 40px -12px rgb(var(--glow-1, 85 230 255) / 0.35);
 }
 
 .inner {
@@ -12,25 +17,52 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
-  min-height: 3.5rem;
+  min-height: 3.75rem;
   padding-block: var(--space-2);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin: 0;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
-/* Two-tone "chameleon" mark: the half that changes follows the experience accent. */
+.tag {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid rgb(var(--glow-1, 85 230 255) / 0.55);
+  border-radius: 0.25rem;
+  color: rgb(var(--glow-1, 85 230 255));
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* Two-tone "chameleon" mark, lit by the current environment. */
 .mark {
-  width: 1.25rem;
-  height: 1.25rem;
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
-  background: linear-gradient(90deg, #ffffff 50%, #c9f04a 50%);
+  background: conic-gradient(
+    from 200deg,
+    #3643ba,
+    rgb(var(--glow-1, 85 230 255)),
+    rgb(var(--glow-2, 164 147 255)),
+    #3643ba
+  );
+  box-shadow: 0 0 18px rgb(var(--glow-1, 85 230 255) / 0.6);
+}
+
+.mark::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #080c1e;
 }
 
 .switcher {
@@ -40,30 +72,41 @@
   padding: var(--space-1);
   list-style: none;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.06);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    inset 0 2px 8px rgb(0 0 0 / 0.5);
+  perspective: 400px;
 }
 
 .link {
   display: block;
   padding: var(--space-2) var(--space-4);
   border-radius: 999px;
-  color: #ffffff;
+  color: #dfe7ff;
   font-weight: 700;
   font-size: var(--font-size-sm);
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--easing-standard);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    transform 0.25s var(--easing-standard),
+    box-shadow 0.25s var(--easing-standard);
 }
 
 .link:hover {
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.1);
+  transform: translateZ(14px);
 }
 
 .link[aria-current='page'] {
-  background: #ffffff;
-  color: #3643ba; /* 7.87 on white */
+  background: linear-gradient(180deg, #ffffff, #dfe8ff);
+  color: #2a3596; /* 8.9 on white */
+  transform: translateZ(20px);
+  box-shadow:
+    0 6px 20px -6px rgb(var(--glow-1, 85 230 255) / 0.8),
+    0 0 0 1px rgb(255 255 255 / 0.6);
 }
 
-/* Sticky only where it does not eat too much vertical space */
 @media (min-width: 48rem) {
   .header {
     position: sticky;

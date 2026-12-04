@@ -4,10 +4,10 @@ import { isPurchasable, selectableVariants } from '../../services/rules/offers.t
 import type { ColorVariant, Product, SizeOffer } from '../../types/product.ts';
 import { SourceBadge } from '../ui/SourceBadge.tsx';
 import { Availability } from './Availability.tsx';
-import { Gallery } from './Gallery.tsx';
 import { PriceDisplay } from './PriceDisplay.tsx';
 import { Rating } from './Rating.tsx';
 import { VariantPicker } from './VariantPicker.tsx';
+import { Showroom } from '../showroom/Showroom.tsx';
 import styles from './Hero.module.css';
 
 interface ProductHeroProps {
@@ -35,11 +35,10 @@ export function ProductHero({ product, eyebrow, selectedSize, onSizeChange }: Pr
 
   return (
     <section className={styles.hero} aria-labelledby="titre-produit" id="achat">
-      <div className={`container ${styles.heroGrid}`}>
-        {variant && <Gallery key={variant.modelId} variant={variant} />}
-
-        <div className={styles.summary}>
+      <div className={styles.heroGrid}>
+        <div className={styles.intro}>
           <p className={styles.eyebrow}>
+            <span className={styles.signal} aria-hidden="true" />
             {eyebrow} · {capitalize(product.nature.value)}
           </p>
           <p className={styles.brand}>{product.brand.value}</p>
@@ -62,7 +61,13 @@ export function ProductHero({ product, eyebrow, selectedSize, onSizeChange }: Pr
               ))}
             </p>
           )}
+        </div>
 
+        <div className={styles.stage}>
+          {variant && <Showroom key={variant.modelId} product={product} variant={variant} />}
+        </div>
+
+        <div className={styles.console}>
           {variant && offer ? (
             <div className={styles.buyBox}>
               <PriceDisplay offer={offer} now={now} />

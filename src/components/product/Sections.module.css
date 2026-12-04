@@ -1,10 +1,47 @@
 .section {
+  position: relative;
   padding-block: var(--space-12);
-  border-top: 1px solid var(--color-border);
+}
+
+/* Holographic divider: a thin beam of light instead of a flat rule. */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(90%, 70rem);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--glow-1) / 0.55) 30%,
+    rgb(var(--glow-2) / 0.55) 70%,
+    transparent
+  );
+  box-shadow: 0 0 12px rgb(var(--glow-1) / 0.35);
+}
+
+.module {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  font: var(--font-weight-bold) 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.module::after {
+  content: '';
+  flex: 0 1 6rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(var(--glow-1) / 0.7), transparent);
 }
 
 .sectionTitle {
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
 }
 
 .intro {
@@ -44,7 +81,9 @@
   gap: var(--space-2);
   padding: var(--space-6);
   border-radius: var(--radius-card);
-  background: var(--color-surface-soft);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .highlight::before {
@@ -65,7 +104,6 @@
 
 /* Bike: technical rows with an accent rule instead of soft tiles. */
 :global(:root[data-experience='bike']) .highlight {
-  background: var(--color-surface);
   border-left: 3px solid var(--color-accent);
 }
 
@@ -157,9 +195,11 @@
 
 .detail,
 .transparency {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .detailSummary {

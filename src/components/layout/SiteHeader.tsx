@@ -25,6 +25,9 @@ export function SiteHeader({ current, onNavigate }: SiteHeaderProps) {
         <p className={styles.brand}>
           <span className={styles.mark} aria-hidden="true" />
           Fiche caméléon
+          <span className={styles.tag} aria-hidden="true">
+            LAB 2026
+          </span>
         </p>
         <nav aria-label="Choisir un produit">
           <ul className={styles.switcher}>

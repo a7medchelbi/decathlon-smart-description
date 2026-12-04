@@ -37,7 +37,7 @@ export function RepairPassport({ product }: { product: BikeProduct }) {
       </ol>
 
       <div className={styles.cards}>
-        <section className={styles.card} aria-labelledby="garantie-titre">
+        <section className={styles.card} data-tilt="" aria-labelledby="garantie-titre">
           <h3 id="garantie-titre">Garantie</h3>
           {isAvailable(product.warranty.details) ? (
             <p style={{ margin: 0 }}>
@@ -52,7 +52,7 @@ export function RepairPassport({ product }: { product: BikeProduct }) {
           )}
         </section>
 
-        <section className={styles.card} aria-labelledby="reparabilite-titre">
+        <section className={styles.card} data-tilt="" aria-labelledby="reparabilite-titre">
           <h3 id="reparabilite-titre">Réparabilité</h3>
           <p style={{ margin: 0 }}>
             {standards.length} standards et compatibilités sont documentés par la fiche (axes,
@@ -79,7 +79,7 @@ export function RepairPassport({ product }: { product: BikeProduct }) {
           )}
         </section>
 
-        <section className={styles.card} aria-labelledby="atelier-titre">
+        <section className={styles.card} data-tilt="" aria-labelledby="atelier-titre">
           <h3 id="atelier-titre">Atelier et magasins</h3>
           {variant && (
             <dl className={styles.dl}>
@@ -99,7 +99,7 @@ export function RepairPassport({ product }: { product: BikeProduct }) {
           </p>
         </section>
 
-        <section className={styles.card} aria-labelledby="seconde-vie-titre">
+        <section className={styles.card} data-tilt="" aria-labelledby="seconde-vie-titre">
           <h3 id="seconde-vie-titre">Seconde vie</h3>
           <p style={{ margin: 0 }}>
             Ce qui, dans la fiche officielle, soutient une longue durée de vie : garantie à vie du

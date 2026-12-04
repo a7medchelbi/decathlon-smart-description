@@ -62,7 +62,7 @@ export function AccessoryAdvisor({ product, initialInterests = [] }: AccessoryAd
 
       <ul className={`${styles.cards} ${styles.list}`}>
         {visible.map((project) => (
-          <li key={project.id} className={styles.card}>
+          <li key={project.id} className={styles.card} data-tilt="">
             <h3>{project.title}</h3>
             {project.evidence.map((fact) => (
               <p key={fact.value} className={styles.quote}>

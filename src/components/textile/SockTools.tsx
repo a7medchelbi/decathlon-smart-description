@@ -92,6 +92,7 @@ export function PackCalculator({ product, selectedSize }: Omit<SockToolProps, 'o
   const offer =
     variant?.sizes.find((s) => s.size.value === selectedSize) ?? variant?.sizes.find(isPurchasable);
   if (!offer || !isAvailable(offer.itemQuantity)) return null;
+  const pairsPerLot = offer.itemQuantity.value;
   const quote = quotePacks(offer, lots);
   const prices = new Set(
     selectableVariants(product).flatMap((v) => v.sizes.map((s) => s.price.value)),
@@ -148,8 +149,21 @@ export function PackCalculator({ product, selectedSize }: Omit<SockToolProps, 'o
           {prices.size === 1 && (
             <p className={styles.hint}>Même prix pour toutes les couleurs disponibles.</p>
           )}
+          <p className={styles.hint}>
+            Aucune remise sur quantité n’est indiquée dans les données : le total est simplement
+            proportionnel au nombre de lots.
+          </p>
         </div>
       )}
+      <div className={styles.packStack} aria-hidden="true">
+        {Array.from({ length: lots }, (_, lot) => (
+          <span key={lot} className={styles.packBox} style={{ ['--k' as string]: lot }}>
+            {Array.from({ length: pairsPerLot }, (_, pair) => (
+              <span key={pair} className={styles.packPair} />
+            ))}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -173,7 +187,7 @@ export function DurabilityPanel({ product }: { product: TextileProduct }) {
 
   return (
     <div className={styles.cards}>
-      <section className={styles.card} aria-labelledby="renforts-titre">
+      <section className={styles.card} data-tilt="" aria-labelledby="renforts-titre">
         <h3 id="renforts-titre">Conçues pour durer</h3>
         <dl className={styles.dl}>
           {durabilityAttributes.map((a) => (
@@ -200,7 +214,7 @@ export function DurabilityPanel({ product }: { product: TextileProduct }) {
         )}
       </section>
 
-      <section className={styles.card} aria-labelledby="lavage-titre">
+      <section className={styles.card} data-tilt="" aria-labelledby="lavage-titre">
         <h3 id="lavage-titre">Les faire durer</h3>
         <ul className={styles.list}>
           {[...product.care.instructions, ...product.care.symbols].map((f) => (
@@ -210,7 +224,7 @@ export function DurabilityPanel({ product }: { product: TextileProduct }) {
       </section>
 
       {impact && (
-        <section className={styles.card} aria-labelledby="climat-titre">
+        <section className={styles.card} data-tilt="" aria-labelledby="climat-titre">
           <h3 id="climat-titre">Impact climat</h3>
           <p className={styles.big}>
             <strong className={styles.bigValue}>{formatNumber(impact.totalKg.value)}</strong>
@@ -240,7 +254,7 @@ export function DurabilityPanel({ product }: { product: TextileProduct }) {
         </section>
       )}
 
-      <section className={styles.card} aria-labelledby="seconde-vie-chaussettes">
+      <section className={styles.card} data-tilt="" aria-labelledby="seconde-vie-chaussettes">
         <h3 id="seconde-vie-chaussettes">Seconde vie</h3>
         <p className={styles.warning}>
           Aucune information de réparation, de reprise ou de recyclage n’est fournie pour ce

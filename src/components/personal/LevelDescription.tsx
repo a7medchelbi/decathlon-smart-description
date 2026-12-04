@@ -5,6 +5,7 @@ import { requestLiveDescription } from '../../services/ai/live.ts';
 import { LEVEL_LABELS, LEVELS, type Level } from '../../services/ai/validate.ts';
 import type { Product } from '../../types/product.ts';
 import { SourceBadge } from '../ui/SourceBadge.tsx';
+import { AiCore } from './AiCore.tsx';
 import styles from './Personal.module.css';
 
 interface LevelDescriptionProps {
@@ -21,6 +22,12 @@ type LiveState =
   | { status: 'loading' }
   | { status: 'done'; description: ResolvedDescription; model: string }
   | { status: 'failed'; message: string };
+
+const CORE_CAPTION = {
+  generated: 'Guide IA · texte vérifié',
+  fallback: 'Guide · composé depuis les données',
+  live: 'Guide IA en direct · vérifié',
+} as const;
 
 const ORIGIN_NOTE = {
   generated:
@@ -61,8 +68,23 @@ export function LevelDescription({
     });
   };
 
+  const origin = liveState.status === 'done' ? 'live' : description.origin;
+  const coreState =
+    liveState.status === 'loading' ? 'thinking' : speech.speaking ? 'speaking' : 'idle';
+
   return (
     <div className={styles.panel}>
+      {!compact && (
+        <div className={styles.coreRow}>
+          <AiCore level={level} state={coreState} />
+          <div className={styles.coreText}>
+            <p className={styles.coreCaption}>{CORE_CAPTION[origin]}</p>
+            <p className={styles.coreLevel}>
+              Niveau de détail : <strong>{LEVEL_LABELS[level]}</strong>
+            </p>
+          </div>
+        </div>
+      )}
       {!compact && (
         <fieldset className={styles.levels}>
           <legend className={styles.legend}>Votre niveau</legend>
