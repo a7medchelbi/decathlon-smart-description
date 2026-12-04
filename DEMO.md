@@ -4,9 +4,11 @@ Lancer : `npm install && npm run dev`, puis ouvrir l'URL affichée.
 
 ## 1. Deux produits, deux expériences (niveau 1)
 
-1. Page d'accueil = chaussettes : thème clair et chaleureux, parcours court
-   (taille → lots → durabilité).
-2. Cliquer **Vélo gravel** dans l'en-tête : thème sombre et technique, autre ordre
+1. Page d'accueil = chaussettes : laboratoire textile bleu nuit (cyan et violet),
+   vitrine 3D de la photo officielle avec repères, parcours court
+   (taille → lots → durabilité). Modes **Analyse**, **Studio** et **Loupe**.
+2. Cliquer **Vélo gravel** dans l'en-tête (transition en anneaux) : atelier
+   graphite et relief montagneux, carte stack / reach, autre ordre
    de sections (taille → géométrie → équipement → atelier). Même code, données
    différentes.
 3. Cliquer un **i** à côté d'une valeur : source exacte (chemin JSON, calcul…).
