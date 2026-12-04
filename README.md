@@ -91,3 +91,15 @@ fonctions dans `api/`). Depuis le dossier du projet : `npx vercel` puis
   dans les données, signalées comme telles.
 - Prix et stocks : instantané du 16 novembre 2026, jamais présentés comme en
   temps réel.
+
+## Optional 3D models
+
+The showroom stages the official photos in CSS 3D (rings, reflection, scan, hotspots) and offers a
+full-resolution **Loupe**. A rotatable **3D (IA)** mode appears only for a product listed in
+`src/components/showroom/models.ts`; three.js is then lazy-loaded (never otherwise).
+
+No model is shipped yet: generation with Meshy (multi-image-to-3D from the official photos of
+model 8795952 « blanc ultra » and model 8766974 « beige crème », about 30 credits each) needs a
+Meshy login, which was not available in the build environment. To add one: put a reviewed GLB in
+`public/models/` and add its entry to `MODELS`. It is always labelled as an approximate
+AI-generated model; the official photo stays the reference.

@@ -49,18 +49,6 @@ export function SpecList({ product }: { product: Product }) {
 }
 
 /** Sports and practices the product is listed for. */
-export function SportsList({ product }: { product: Product }) {
-  return (
-    <ul className={styles.chips}>
-      {product.sports.map((sport) => (
-        <li key={sport.value} className={styles.chip}>
-          {capitalize(sport.value)}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** Long-form sections (`functionalities`) as native disclosures. */
 export function DetailSections({ product }: { product: Product }) {
   return (

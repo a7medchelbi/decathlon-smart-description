@@ -55,3 +55,30 @@ describe('Showroom', () => {
     expect(screen.getByText('79 % coton')).toBeInTheDocument();
   });
 });
+
+describe('Showroom close-up and 3D modes', () => {
+  it('offers a loupe on the full-resolution official photo, movable with buttons', () => {
+    const socks = loadSocks();
+    const variant = socks.variants[0];
+    if (!variant) throw new Error('fixture without variant');
+    render(<Showroom product={socks} variant={variant} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Loupe' }));
+    const image = screen.getByAltText(/agrandie$/);
+    expect(image.getAttribute('src')).toContain('2000x2000');
+    const frame = image.parentElement;
+    expect(frame?.style.getPropertyValue('--ox')).toBe('50%');
+    fireEvent.click(screen.getByRole('button', { name: 'Déplacer la loupe vers la droite' }));
+    expect(frame?.style.getPropertyValue('--ox')).toBe('60%');
+    fireEvent.click(screen.getByRole('button', { name: '×4' }));
+    expect(frame?.style.getPropertyValue('--z')).toBe('4');
+    expect(screen.queryByRole('button', { name: /^Point \d/ })).toBeNull();
+  });
+
+  it('shows no 3D mode while no generated model is registered', () => {
+    const bike = loadBike();
+    const variant = bike.variants[0];
+    if (!variant) throw new Error('fixture without variant');
+    render(<Showroom product={bike} variant={variant} />);
+    expect(screen.queryByRole('radio', { name: /3D/ })).toBeNull();
+  });
+});

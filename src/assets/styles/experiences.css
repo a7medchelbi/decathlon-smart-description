@@ -36,7 +36,7 @@
   --glow-2: 164 147 255; /* violet */
   --scene-floor: #0a1440;
   --specimen-light: #f2f2f4; /* matches the official studio backdrop */
-  --glass-bg: linear-gradient(155deg, rgb(26 38 92 / 0.62), rgb(9 14 40 / 0.72));
+  --glass-bg: linear-gradient(160deg, rgb(20 30 72 / 0.78), rgb(9 14 38 / 0.86));
   --glass-border: rgb(120 170 255 / 0.22);
   --glass-highlight: rgb(160 220 255 / 0.18);
 }
@@ -67,17 +67,17 @@
   --glow-2: 255 138 61;
   --scene-floor: #0d1116;
   --specimen-light: #f3f3f3;
-  --glass-bg: linear-gradient(160deg, rgb(32 38 47 / 0.66), rgb(12 14 18 / 0.78));
+  --glass-bg: linear-gradient(170deg, rgb(28 33 41 / 0.86), rgb(13 15 19 / 0.92));
   --glass-border: rgb(120 220 255 / 0.16);
   --glass-highlight: rgb(200 240 255 / 0.12);
 }
 
 /* Shared glass recipe, used by panels across the page. */
 :root {
-  --glass-blur: blur(14px) saturate(140%);
+  --glass-blur: blur(10px);
   --glass-shadow:
     0 1px 0 0 var(--glass-highlight) inset, 0 0 0 1px var(--glass-border) inset,
-    0 30px 60px -30px rgb(0 0 0 / 0.7), 0 0 40px -20px rgb(var(--glow-1, 0 0 0) / 0.35);
+    0 24px 48px -28px rgb(0 0 0 / 0.75);
 }
 
 /* ---------- Reinforced contrast (DisplayToolbar): solid surfaces, no glow ---------- */

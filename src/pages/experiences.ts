@@ -44,7 +44,7 @@ export const EXPERIENCES: Readonly<Record<ProductKind, Experience>> = {
       {
         id: 'sports',
         title: 'Pensées pour',
-        intro: 'Les sports pour lesquels ce produit est référencé.',
+        intro: 'Pour qui et pour quoi : uniquement ce que dit la fiche officielle.',
       },
       { id: 'specs', title: 'En bref' },
       { id: 'reviews', title: 'Avis clients' },
@@ -60,6 +60,11 @@ export const EXPERIENCES: Readonly<Record<ProductKind, Experience>> = {
         intro: 'Du langage simple à la fiche d’expert : même données, discours adapté.',
       },
       { id: 'highlights', title: 'Performances clés' },
+      {
+        id: 'sports',
+        title: 'Sur le terrain',
+        intro: 'Usages, limites et conseils publiés pour ce vélo.',
+      },
       {
         id: 'sizeGuide',
         title: 'Trouver ma taille',
@@ -86,7 +91,6 @@ export const EXPERIENCES: Readonly<Record<ProductKind, Experience>> = {
         intro: 'Le détail de chaque élément, tel que décrit par la fiche officielle.',
       },
       { id: 'reviews', title: 'Avis' },
-      { id: 'sports', title: 'Pratiques' },
     ],
   },
 };

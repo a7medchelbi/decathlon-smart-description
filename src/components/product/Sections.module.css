@@ -322,3 +322,86 @@ details[open] > .detailSummary::after {
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
+
+/* ---------- Usage scenarios ---------- */
+.usage {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.usageQuote {
+  margin: 0;
+  padding-left: var(--space-6);
+  border-left: 3px solid var(--color-accent);
+}
+
+.usageQuote blockquote {
+  margin: 0;
+  max-width: 48ch;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.usageQuote figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.usageGrid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .usageGrid {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    align-items: start;
+  }
+}
+
+.usageBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+.usageBlock h3 {
+  font-size: var(--font-size-md);
+}
+
+.usageText {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.55;
+}
+
+.usageLimits {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.usageLimits dt {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.usageLimits dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}

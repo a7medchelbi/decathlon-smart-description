@@ -664,3 +664,138 @@
     left: 0;
   }
 }
+
+/* ---------- Loupe (full-resolution close-up) ---------- */
+.rig[hidden] {
+  display: none;
+}
+
+.loupe {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+
+.loupeFrame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--specimen-light);
+  cursor: zoom-in;
+  touch-action: pan-y;
+  box-shadow:
+    0 0 0 1px var(--glass-border),
+    0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.loupeFrame img {
+  background: var(--placeholder) center / contain no-repeat;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: var(--ox) var(--oy);
+  transform: scale(var(--z));
+  transition:
+    transform-origin 120ms linear,
+    transform 300ms var(--easing-standard);
+  user-select: none;
+}
+
+.loupeFrame:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.loupeReticle {
+  position: absolute;
+  left: var(--ox);
+  top: var(--oy);
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  border: 1.5px solid rgb(var(--glow-1) / 0.9);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+
+.zooms {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.zoom {
+  min-width: 3rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font: var(--font-weight-bold) 0.875rem/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.zoom[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.zoom:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Optional 3D viewer ---------- */
+.viewer {
+  position: relative;
+  width: min(100%, 40rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.viewerCanvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.viewerCanvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewerState {
+  position: absolute;
+  inset: auto 0 45%;
+  margin: 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.modelNotice {
+  max-width: 40rem;
+  margin: var(--space-2) auto 0;
+  padding: var(--space-2) var(--space-4);
+  border-left: 3px solid var(--color-accent-2);
+  font-size: var(--font-size-sm);
+}
+
+:global(:root[data-effects='off']) .loupeFrame img {
+  transition: none;
+}
+
+.zooms {
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.pad {
+  display: flex;
+  gap: var(--space-1);
+}

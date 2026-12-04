@@ -1,10 +1,14 @@
-import { useEffect, useId, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useId, useState, type CSSProperties } from 'react';
+import { usePreferences } from '../../hooks/usePreferences.ts';
+import { useEffectsEnabled } from '../../hooks/useSceneMotion.ts';
 import { capitalize } from '../../services/format.ts';
 import { imageUrl } from '../../services/media.ts';
 import { parseComposition } from '../../services/rules/composition.ts';
 import { isAvailable } from '../../types/fact.ts';
 import type { Benefit, ColorVariant, Product } from '../../types/product.ts';
 import { SourceBadge } from '../ui/SourceBadge.tsx';
+import { Loupe } from './Loupe.tsx';
+import { MODELS } from './models.ts';
 import { STAGE } from './stageConfig.ts';
 import styles from './Showroom.module.css';
 
@@ -13,7 +17,9 @@ interface ShowroomProps {
   variant: ColorVariant;
 }
 
-type Mode = 'analyse' | 'studio';
+type Mode = 'analyse' | 'studio' | 'loupe' | 'model';
+
+const ModelViewer = lazy(() => import('./ModelViewer.tsx'));
 
 interface ResolvedSpot {
   readonly id: string;
@@ -32,6 +38,7 @@ const vars = (values: Record<string, string | number>) => values as CSSPropertie
  * Remount with `key` when the colour changes.
  */
 export function Showroom({ product, variant }: ShowroomProps) {
+  const effects = useEffectsEnabled(usePreferences().effects);
   const stage = STAGE[product.id];
   const images = variant.images;
   const [shot, setShot] = useState(0);
@@ -39,6 +46,13 @@ export function Showroom({ product, variant }: ShowroomProps) {
   const [open, setOpen] = useState<string | null>(null);
   const panelId = useId();
   const current = images[shot] ?? images[0];
+  const model = MODELS[product.id];
+  const modes: (readonly [Mode, string])[] = [
+    ['analyse', 'Analyse'],
+    ['studio', 'Studio'],
+    ['loupe', 'Loupe'],
+    ...(model ? ([['model', '3D (IA)']] as const) : []),
+  ];
 
   const spots: ResolvedSpot[] = stage.hotspots.flatMap((spot, i) => {
     const benefit = product.benefits.find((b) => spot.match.test(b.label.value));
@@ -89,7 +103,27 @@ export function Showroom({ product, variant }: ShowroomProps) {
   return (
     <figure className={styles.showroom} data-kind={product.kind} data-mode={mode}>
       <div className={styles.viewport}>
-        <div className={styles.rig}>
+        {mode === 'loupe' && (
+          <Loupe
+            src={imageUrl(current.value, 2000)}
+            placeholder={src}
+            alt={`${variant.label.value} — vue officielle ${shot + 1}, agrandie`}
+          />
+        )}
+        {mode === 'model' && model && (
+          <Suspense fallback={<p className={styles.viewerState}>Chargement du modèle 3D…</p>}>
+            <ModelViewer
+              model={model}
+              animate={effects}
+              label={`Modèle 3D approximatif de ${product.name.value}, généré par IA à partir des photos officielles`}
+            />
+            <p className={styles.modelNotice}>
+              Modèle 3D généré par IA ({model.generator}) à partir des photos officielles —
+              approximatif : les faces cachées sont reconstruites. La photo officielle fait foi.
+            </p>
+          </Suspense>
+        )}
+        <div className={styles.rig} hidden={mode === 'loupe' || mode === 'model'}>
           <div className={styles.halo} aria-hidden="true" />
           <div className={styles.platform} aria-hidden="true" />
           <div className={`${styles.ring} ${styles.ringA}`} aria-hidden="true" />
@@ -141,7 +175,7 @@ export function Showroom({ product, variant }: ShowroomProps) {
           </div>
         </div>
 
-        {readouts.length > 0 && (
+        {readouts.length > 0 && (mode === 'analyse' || mode === 'studio') && (
           <ul className={styles.readouts} aria-label="Repères techniques">
             {readouts.map((r, i) => (
               <li key={r.label} className={styles.readout} style={vars({ '--i': i })}>
@@ -185,12 +219,7 @@ export function Showroom({ product, variant }: ShowroomProps) {
       <div className={styles.controls}>
         <fieldset className={styles.modes}>
           <legend className="visually-hidden">Mode d’affichage du produit</legend>
-          {(
-            [
-              ['analyse', 'Analyse'],
-              ['studio', 'Studio'],
-            ] as const
-          ).map(([value, label]) => (
+          {modes.map(([value, label]) => (
             <label key={value} className={styles.mode}>
               <input
                 type="radio"
@@ -257,8 +286,11 @@ export function Showroom({ product, variant }: ShowroomProps) {
       </div>
 
       <figcaption className={styles.caption}>
-        Photo officielle {shot + 1}/{images.length} mise en scène dans le laboratoire — ce n’est pas
-        un modèle 3D.
+        {mode === 'loupe'
+          ? `Photo officielle ${shot + 1}/${images.length} en pleine résolution, agrandie.`
+          : mode === 'model'
+            ? 'Modèle approximatif généré par IA. Glissez pour tourner, pincez ou faites défiler pour zoomer.'
+            : `Photo officielle ${shot + 1}/${images.length} mise en scène dans le laboratoire — ce n’est pas un modèle 3D.`}
         {showSpots && spots.length > 0 && ' Touchez un repère numéroté pour l’analyser.'}
       </figcaption>
     </figure>

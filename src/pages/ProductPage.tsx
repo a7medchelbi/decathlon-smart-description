@@ -13,10 +13,10 @@ import {
   DetailSections,
   Highlights,
   SpecList,
-  SportsList,
 } from '../components/product/ProductSections.tsx';
 import { Reviews } from '../components/product/Reviews.tsx';
 import { Section } from '../components/product/Section.tsx';
+import { UsageScenarios } from '../components/product/UsageScenarios.tsx';
 import {
   DurabilityPanel,
   PackCalculator,
@@ -57,7 +57,7 @@ function renderSection(id: SectionId, context: SectionContext) {
     case 'highlights':
       return product.benefits.length > 0 ? <Highlights product={product} /> : null;
     case 'sports':
-      return product.sports.length > 0 ? <SportsList product={product} /> : null;
+      return <UsageScenarios product={product} />;
     case 'specs':
       return product.attributes.length > 0 ? <SpecList product={product} /> : null;
     case 'details':
